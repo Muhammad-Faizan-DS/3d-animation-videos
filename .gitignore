@@ -1,0 +1,5 @@
+# Third-party reference frames from the cartoon-3d-short skill: private style study only, never publish
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/
+node_modules/
+out/
