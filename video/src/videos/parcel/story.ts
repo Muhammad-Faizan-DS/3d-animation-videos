@@ -96,15 +96,17 @@ const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 const B = BILAL_AT, R = (x: number, y: number, z: number): V3 => [RX + x, y, z];
 const eyesB: V3 = [B[0], 1.5, B[2]];
-const bikeCam = (f: number, side: number, h: number, back: number, ahead: number, fov = 40): Shot => {
+/** square-on side view of the bike: camera level with it across the road, looking straight at the middle of the
+ *  bike (lookY a little under the rider's middle so the subtitle band sits under the wheels) */
+const bikeCam = (f: number, side: number, h: number, fov = 40, lookY = 0.55): Shot => {
   const b = bikeNear(f);
-  return { pos: [b.x + side, h, b.z - b.dir * back], look: [b.x, 1.0, b.z + b.dir * ahead], fov };
+  return { pos: [b.x + side, h, b.z], look: [b.x, lookY, b.z], fov };
 };
 
 const CAMS: Record<number, Key[]> = {
   1: [
     { f: 0, s: hold([4, 15, -22], [0, 2, 24], 0, 0.0022, { fov: 42 }) },
-    { f: 53, dur: 34, s: (f) => bikeCam(f, -3.4, 1.25, -5, 2, 42) },          // down to the bike as it comes at us
+    { f: 53, dur: 34, s: (f) => bikeCam(f, 5.6, 1.0, 40) },          // down to the bike as it comes at us
     { f: 123, cut: true, s: hold([3.0, 1.6, 22.7], [6.05, 1.45, 19.9], 123, 0.003, { fov: 38, roll: -0.03 }) }, // "khareedar... nahin"
   ],
   2: [
@@ -116,14 +118,14 @@ const CAMS: Record<number, Key[]> = {
     { f: 330, s: hold(R(0.15, 1.62, -1.35), R(0, 1.55, 0.3), 330, 0.003, { fov: 36 }) },          // "Order aaya" ping
     { f: 372, cut: true, s: hold(R(-0.6, 1.3, -1.8), R(0, 1.1, 0.3), 372, 0.003, { fov: 38, roll: 0.04 }) }, // "Parcel pack"
     { f: 413, cut: true, s: hold(R(0.75, 1.6, -5.4), R(1.65, 1.3, -0.75), 413, 0.0025, { fov: 40 }) }, // "Courier ko paise"
-    { f: 458, cut: true, set: "street", s: (f) => bikeCam(f, -6, 6.5, 8, 1.5, 42) },                 // across the city
+    { f: 458, cut: true, set: "street", s: (f) => bikeCam(f, -6.4, 2.6, 44, 0.7) },                 // across the city
   ],
   4: [
     { f: 509, s: hold([1.6, 1.55, 14.6], [5.8, 1.4, 20.1], 509, 0.0025) },                           // knock knock
     { f: 574, cut: true, s: hold([3.3, 1.6, 17.4], [6.4, 1.5, 20.5], 574, 0.0035, { fov: 36, roll: -0.04 }, 0.006) }, // "Maine to order hi nahin kiya!"
   ],
   5: [
-    { f: 622, set: "street", s: (f) => bikeCam(f, 5.4, 1.3, -0.3, 0.9, 40) },                      // back on the bike
+    { f: 622, set: "street", s: (f) => bikeCam(f, 5.6, 1.0, 40) },                      // back on the bike
     { f: 652, cut: true, set: "room", s: hold(R(0.8, 1.55, -5.0), R(1.65, 1.3, -0.75), 652, 0.0025) }, // pays again
     { f: 720, cut: true, set: "room", s: hold(R(0.2, 1.55, -1.9), R(0, 1.4, 0.3), 720, 0.004, { fov: 38, roll: 0.04 }) }, // his own parcel
   ],
@@ -166,7 +168,7 @@ const CAMS: Record<number, Key[]> = {
     { f: 1911, dur: 26, s: hold(R(1.0, 1.55, -3.6), R(1.65, 1.35, -0.75), 1911, 0.003, { fov: 38, roll: 0.03 }) }, // "Bas ab..."
     { f: 1947, cut: true, set: "street", s: (f) => {                                             // ...pickups: ride off, crane up over Karachi
       const b = bikeNear(f), u = glide((f - 1947) / 110);
-      return { pos: [b.x - 2 + 1 * u, 1.4 + 26 * u, b.z - 7 - 18 * u], look: [b.x, 1.0 + 3 * u, b.z + 4 + 30 * u], fov: 42 + 4 * u, roll: 0 };
+      return { pos: [b.x - 5.6 - 5 * u, 1.0 + 9 * u, b.z - 7 * u], look: [b.x, 0.55 + 0.6 * u, b.z + 5 * u], fov: 40 + 6 * u, roll: 0 };
     } },
   ],
 };

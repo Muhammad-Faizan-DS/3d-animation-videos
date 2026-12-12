@@ -9,7 +9,7 @@ import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, BIKE } from "./cast";
 import { buildCity, SHELF_SLOTS } from "./city";
-import { FPS, SHOTS, ShotDef, camAt, RX, FIVE_Z, smooth } from "./story";
+import { FPS, SHOTS, ShotDef, camAt, keyAt, RX, FIVE_Z, smooth } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -99,6 +99,23 @@ export class World {
   private fog = new THREE.Fog("#bccbec", 25, 420);
   private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
+  private rrCache = new Map<string, number>();
+  /** shadow frustum half-size, constant for a whole camera key: a size that changes every frame makes the shadow
+   *  texels resize and shimmer on static walls (the door flicker) */
+  private shadowR(id: number, s: ShotDef, f: number) {
+    const k = keyAt(id, f), tag = `${id}:${k}`;
+    let r = this.rrCache.get(tag);
+    if (r !== undefined) return r;
+    r = 12;
+    for (let g = s.a; g < s.b; g += 2) {
+      if (keyAt(id, g) !== k) continue;
+      const c = camAt(id, g), d = Math.hypot(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]);
+      r = Math.max(r, THREE.MathUtils.clamp(d * 1.15 + 7, 12, 60));
+    }
+    r = Math.ceil(r / 2) * 2;
+    this.rrCache.set(tag, r);
+    return r;
+  }
   private cloudMaps: Record<"day" | "golden", THREE.Texture[]>;
   private clouds: THREE.Mesh[] = [];
   private boxes: THREE.InstancedMesh;
@@ -182,8 +199,14 @@ export class World {
     const K = LOOK[s.light], sunDir = this.shotSun(id, s, L);
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
-    let Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 12, 60);
+    let Rr = this.shadowR(id, s, f);
     if (s.light === "golden") Rr = Math.max(Rr, 24);
+    // snap the shadow centre to the shadow-map texel grid (in light space) so texels never slide across surfaces
+    {
+      const lr = V(0, 1, 0).cross(sunDir).normalize(), lu = V(0, 0, 0).crossVectors(sunDir, lr), tx = (2 * Rr) / 4096;
+      const a = focus.dot(lr), b = focus.dot(lu);
+      focus.addScaledVector(lr, Math.round(a / tx) * tx - a).addScaledVector(lu, Math.round(b / tx) * tx - b);
+    }
     this.sun.position.copy(focus).addScaledVector(sunDir, 220); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();

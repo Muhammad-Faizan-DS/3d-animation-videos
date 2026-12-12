@@ -294,17 +294,19 @@ const room = (b: Batch, root: THREE.Object3D) => {
   // left wall (x = x0), right wall (x = x1) with the door opening
   b.add(boxGeo(V(x0 - t, 0, z0), V(x0, H, z1)), wall);
   const [dz0, dz1] = ROOM.door;
-  b.add(boxGeo(V(x1, 0, z0), V(x1 + t, H, dz0)), wall);
-  b.add(boxGeo(V(x1, 0, dz1), V(x1 + t, H, z1)), wall);
-  b.add(boxGeo(V(x1, 2.2, dz0), V(x1 + t, H, dz1)), wall);
+  // wall pieces stop where the frame starts: no coplanar faces between wall and frame (they z-fought = flicker)
+  b.add(boxGeo(V(x1, 0, z0), V(x1 + t, H, dz0 - 0.08)), wall);
+  b.add(boxGeo(V(x1, 0, dz1 + 0.08), V(x1 + t, H, z1)), wall);
+  b.add(boxGeo(V(x1, 2.28, dz0 - 0.08), V(x1 + t, H, dz1 + 0.08)), wall);
   const doorC = lam("doorFrame", () => ({ color: "#7a4a2c" }));
-  b.add(boxGeo(V(x1 - 0.04, 0, dz0 - 0.08), V(x1 + t + 0.04, 2.28, dz0)), doorC);
-  b.add(boxGeo(V(x1 - 0.04, 0, dz1), V(x1 + t + 0.04, 2.28, dz1 + 0.08)), doorC);
+  b.add(boxGeo(V(x1 - 0.04, 0.002, dz0 - 0.08), V(x1 + t + 0.04, 2.2, dz0)), doorC);
+  b.add(boxGeo(V(x1 - 0.04, 0.002, dz1), V(x1 + t + 0.04, 2.2, dz1 + 0.08)), doorC);
   b.add(boxGeo(V(x1 - 0.04, 2.2, dz0 - 0.08), V(x1 + t + 0.04, 2.28, dz1 + 0.08)), doorC);
-  // open door leaf swung out into the corridor, corridor wall behind
-  b.add(boxGeo(V(x1 + t, 0, dz1 - 0.02), V(x1 + t + 1.2, 2.18, dz1 + 0.03)), doorC);
+  // open door leaf swung out into the corridor (clear of the jamb), corridor wall behind
+  const leafC = lam("doorLeaf", () => ({ color: "#8a5634" }));
+  b.add(boxGeo(V(x1 + t + 0.06, 0.004, dz1 + 0.1), V(x1 + t + 1.2, 2.16, dz1 + 0.15)), leafC);
   b.add(boxGeo(V(x1 + 1.6, 0, z0), V(x1 + 1.75, H, z1)), M.wall("#d8cbb0"));
-  b.add(quad(V(x1, 0.001, z1), V(x1 + 1.6, 0.001, z1), V(x1 + 1.6, 0.001, z0), V(x1, 0.001, z0), 0.8, 4), floor);
+  b.add(quad(V(x1 + t, 0.001, z1), V(x1 + 1.6, 0.001, z1), V(x1 + 1.6, 0.001, z0), V(x1 + t, 0.001, z0), 0.8, 4), floor);
   // skirting
   b.add(boxGeo(V(x0, 0, z1 - 0.03), V(x1, 0.12, z1)), skirt);
   b.add(boxGeo(V(x0, 0, z0), V(x0 + 0.03, 0.12, z1)), skirt);

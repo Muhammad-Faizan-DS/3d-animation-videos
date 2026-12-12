@@ -176,10 +176,19 @@ const bike = (cam: CamInfo, out: Stage, f: number, parcels?: number) => {
   const x = b.x, z = b.z, y = ROAD_Y;
   const d = cam.pos.distanceTo(tmp.set(x, y + 1, z));
   const k = d < 5 ? 1.5 : d < 14 ? 0.8 : 0.4;
-  const mirror = b.dir * cam.right.z < 0;
+  // the card stands along the road (a true side view), not turned to the camera: a billboard turned toward a camera
+  // looking down the road crosses the lanes at an angle and reads as a tilted bike. Far away it may turn a little
+  // toward the camera so it never goes edge-on.
+  const sd = cam.pos.x >= x ? 1 : -1, side = (sd * Math.PI) / 2;
+  const bb = Math.atan2(cam.pos.x - x, cam.pos.z - z);
+  let dy = Math.atan2(Math.sin(bb - side), Math.cos(bb - side));
+  const lim = THREE.MathUtils.clamp((d - 8) / 20, 0, 1) * THREE.MathUtils.degToRad(50);
+  dy = THREE.MathUtils.clamp(dy, -lim, lim);
+  const yaw = side + dy;
+  const mirror = sd === b.dir;
   const spin = q(((z / (118 * BU)) * b.dir) % ((Math.PI * 2) / 3), 12 / ((Math.PI * 2) / 3));
   const n = parcels ?? b.parcels, light = light2D(cam, mirror), blink = lidAt(f, 2);
-  out.places.push({ key: `B|${spin}|${n}|${q(light)}|${blink}`, geo: "bike", x, y, z, mirror, size: [Math.round(1400 * k), Math.round(1000 * k), k],
+  out.places.push({ key: `B|${spin}|${n}|${q(light)}|${blink}`, geo: "bike", x, y, z, mirror, yaw, size: [Math.round(1400 * k), Math.round(1000 * k), k],
     draw: (p) => bikeRider(p, RIDER, { spin, parcel: n, expr: "neutral", light, blink, seed: 4 }) });
   blob(out, x, y, z, 1.6);
 };
@@ -205,6 +214,8 @@ const FOLK: { o: number; at: V3; expr: Expr }[] = [
 const folk = (cam: CamInfo, out: Stage, f: number) =>
   FOLK.forEach((p, i) => {
     if (cam.pos.distanceTo(tmp.set(...p.at)) > 70) return;
+    const bk = bikeAt(f);
+    if (bk && Math.abs(p.at[2] - bk.z) < 2.6) return; // never stand right behind the passing bike (reads as riding pillion)
     person(cam, out, f, { i: 20 + i, o: KARACHI_FOLK[p.o], okey: `folk${p.o}` }, p.at, { expr: p.expr, look: i % 3 - 1 });
   });
 
