@@ -17,7 +17,7 @@
 
 **Action:** Then you order a kurta on Instagram. "Cash on delivery, please." The seller agrees, because what else can he do? The rider rides across the city with a parcel and a bag of change. If you're not home, he rides back, and the seller pays for both trips.
 
-**Snap:** The richest digital-payment habit in the region, and the online shop still runs on cash in an envelope.
+**Snap:** Nine payments out of ten go digital, and the online shop still runs on cash in an envelope.
 
 **Deadpan:** Luckily, everyone has a banking app. Unluckily, nobody trusts the other person's.
 
@@ -34,7 +34,7 @@
 ## 2. "Screenshot Bhej Diya" (~220 words, ~60 s)
 *Trend: the WhatsApp payment-screenshot ritual every Pakistani seller and buyer knows.*
 
-**Hook:** Every day, Pakistanis send each other thousands of photos of money that nobody can spend.
+**Hook:** Every day, Pakistani sellers get paid in photos of money that nobody can spend.
 
 **Setting:** Hira makes leather boots in a workshop off Anarkali. Her whole shop is an Instagram page and a WhatsApp number that never stops buzzing.
 
