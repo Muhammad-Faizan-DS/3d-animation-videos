@@ -121,6 +121,7 @@ const light2D = (cam: CamInfo, mirror: boolean) => {
 // ---------------- blinks ----------------
 const LID = [0.5, 1, 1, 0.5];
 const lidAt = (f: number, i: number, swaps: number[] = []) => {
+  f = Math.round(f); // story time is fractional on the recorded-voice timeline
   for (const fs of swaps) { const k = f - (fs - 2) + 1; if (k >= 0 && k < 4) return LID[k]; }
   let s = Math.round(-60 * hh(i, 9));
   for (let n = 0; s <= f && n < 400; n++) {

@@ -176,7 +176,7 @@ const CAMS: Record<number, Key[]> = {
 const KICKS: [number, number][] = [[520, 0.35], [532, 0.35], [544, 0.45], [574, 0.8], [1050, 1.0], [1182, 0.6], [1452, 0.5], [1799, 0.4]];
 export const kickAt = (f: number) => {
   let a = 0;
-  for (const [f0, g] of KICKS) { const n = f - f0; if (n >= 0 && n < 7) a += g * (n % 2 ? -1 : 1) * (1 - n / 7) ** 1.5; }
+  for (const [f0, g] of KICKS) { const n = Math.round(f - f0); if (n >= 0 && n < 7) a += g * (n % 2 ? -1 : 1) * (1 - n / 7) ** 1.5; }
   return a;
 };
 const run = (keys: Key[], f: number) => {

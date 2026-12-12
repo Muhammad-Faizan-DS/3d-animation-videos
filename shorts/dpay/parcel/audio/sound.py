@@ -2,7 +2,7 @@
 # rabab-like lead, synthesized tabla, warm pad, glock in the DPay section; ducked under speech) + synthesized SFX
 # (bikes, knocks, message pings, tape, cash, bonk, hops, chimes) + street / room ambience. All own synthesis
 # (numpy + scipy, DSP helpers from the cartoon-3d-short skill). Master to -14 LUFS, <= -1 dBTP, 69.0 s, 48 kHz stereo.
-# usage: python3 sound.py <voice.wav> <out.wav>
+# usage: python3 sound.py <voice.wav> <out.wav> [timemap.json]
 import os
 import sys
 import numpy as np
@@ -14,9 +14,16 @@ from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, fades, modal, pan, st, pl
 from instruments import m2f, pluck, pad, glock, brass, timpani  # noqa: E402
 
 FPS = 30
-DUR = 2070 / FPS
+# optional 3rd arg: timemap.json (make_voice_el.py). Every cue below is written in story frames (the animation's own
+# timeline); the map moves it onto the recorded voice's timeline, the same way the film is driven.
+TM = None
+if len(sys.argv) > 3:
+    import json
+    TM = json.load(open(sys.argv[3]))
+    _A = np.array(TM["anchors"], dtype=float)
+DUR = (TM["total"] if TM else 2070) / FPS
 N = ns(DUR)
-F = lambda f: f / FPS  # noqa: E731  frame -> seconds
+F = (lambda f: float(np.interp(f, _A[:, 0], _A[:, 1])) / FPS) if TM else (lambda f: f / FPS)  # noqa: E731  story frame -> seconds
 R = rng(7)
 
 

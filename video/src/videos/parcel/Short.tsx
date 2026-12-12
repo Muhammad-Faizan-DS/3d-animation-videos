@@ -12,11 +12,12 @@ import { World } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
-import { TOTAL, FLASH_AT, END_AT, SHOTS, PHONE, layersAt, dofAt } from "./story";
+import { FLASH_AT, END_AT, SHOTS, PHONE, layersAt, dofAt } from "./story";
 import SUBS from "./subs.json";
+import { toStory, toFilm, FILM_END, FILM_TOTAL } from "./timemap";
 import { Pen, phoneScreen } from "./toon";
 
-export const PARCEL_FRAMES = TOTAL;
+export const PARCEL_FRAMES = FILM_TOTAL;
 
 type PostToggles = { ink: boolean; lens: boolean; pre: boolean; bloom: boolean; grade: boolean; subs: boolean; audio: boolean };
 const toggles = (): PostToggles => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, subs: true, audio: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
@@ -32,7 +33,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 const KIT = {};
 
 const Inner: React.FC<{ id: number }> = ({ id }) => {
-  const f = useCurrentFrame();
+  const f = toStory(useCurrentFrame());
   const { camera, scene } = useThree();
   const world = useMemo(() => new World(KIT), []);
   const target = useMemo(() => new THREE.Vector3(), []);
@@ -92,7 +93,7 @@ const HL = /(DPay|advance|do sau rupay|do baar|muft|wapas)/gi;
 const Subtitle: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const cur = subs.find((s, i) => t >= s.s - 0.05 && t < Math.max(s.e + 0.25, Math.min(subs[i + 1]?.s ?? 99, s.e + 0.6)));
-  if (!cur || f >= END_AT) return null;
+  if (!cur || f >= FILM_END) return null;
   const k = (t - cur.s + 0.05) * 30, pop = interpolate(k, [0, 3, 6], [0.86, 1.05, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const parts = cur.ro.replace(/"/g, "").split(HL);
   return (
@@ -122,7 +123,7 @@ const PhoneInsert: React.FC<{ f: number }> = ({ f }) => {
   if (!ph) return null;
   const st = ph.state(f), k = f - ph.a, out = ph.b - f;
   const y = interpolate(k, [0, 7], [1300, 0], { extrapolateRight: "clamp", easing: (x) => 1 - (1 - x) ** 3 });
-  const prev = ph.state(f - 1), bump = prev !== st || k === 0 ? 1.03 : 1;
+  const prev = ph.state(f - 1), bump = prev !== st || k < 1 ? 1.03 : 1;
   const dim = Math.min(1, k / 5, out / 3);
   return (
     <AbsoluteFill>
@@ -137,8 +138,8 @@ const PhoneInsert: React.FC<{ f: number }> = ({ f }) => {
 
 // ---------------- end card ----------------
 const EndCard: React.FC<{ f: number }> = ({ f }) => {
-  if (f < END_AT - 2) return null;
-  const k = f - END_AT;
+  if (f < FILM_END - 2) return null;
+  const k = f - FILM_END;
   const bg = interpolate(k, [-2, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const logo = interpolate(k, [4, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const sc = interpolate(k, [4, 12, 18], [0.7, 1.06, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -159,12 +160,13 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
 export const ParcelShort: React.FC = () => {
   const f = useCurrentFrame();
   const on = toggles();
-  const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [1, 0.75, 0.45, 0.2][f - FLASH_AT] : 0;
+  const g = toStory(f), fl = Math.round(toFilm(FLASH_AT));
+  const flash = f >= fl && f < fl + 4 ? [1, 0.75, 0.45, 0.2][f - fl] : 0;
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
-      {f < END_AT + 12 && layersAt(Math.min(f, END_AT - 1)).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} />)}
+      {f < FILM_END + 12 && layersAt(Math.min(g, END_AT - 1)).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      <PhoneInsert f={f} />
+      <PhoneInsert f={g} />
       {on.subs && <Subtitle f={f} />}
       <EndCard f={f} />
       {on.audio && <Audio src={staticFile("parcel/audio.wav")} />}
