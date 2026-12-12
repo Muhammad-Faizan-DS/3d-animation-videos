@@ -1,0 +1,366 @@
+{
+ "duration": 65.997,
+ "beats": [
+  {
+   "beat": "hook",
+   "s": 0.15,
+   "e": 5.387
+  },
+  {
+   "beat": "setting",
+   "s": 5.737,
+   "e": 10.635
+  },
+  {
+   "beat": "pack",
+   "s": 10.985,
+   "e": 16.61
+  },
+  {
+   "beat": "knock",
+   "s": 16.96,
+   "e": 20.372
+  },
+  {
+   "beat": "back",
+   "s": 20.722,
+   "e": 25.527
+  },
+  {
+   "beat": "again",
+   "s": 25.877,
+   "e": 30.949
+  },
+  {
+   "beat": "snap",
+   "s": 31.299,
+   "e": 35.879
+  },
+  {
+   "beat": "deadpan",
+   "s": 36.229,
+   "e": 41.711
+  },
+  {
+   "beat": "yousee",
+   "s": 42.061,
+   "e": 46.103
+  },
+  {
+   "beat": "fifth",
+   "s": 46.453,
+   "e": 48.922
+  },
+  {
+   "beat": "advance",
+   "s": 49.272,
+   "e": 53.918
+  },
+  {
+   "beat": "dpay",
+   "s": 54.268,
+   "e": 61.471
+  },
+  {
+   "beat": "callback",
+   "s": 61.821,
+   "e": 65.397
+  }
+ ],
+ "subs": [
+  {
+   "beat": "hook",
+   "ro": "Pakistan mein kuch parcel aise hain,",
+   "ur": "پاکستان میں کچھ پارسل ایسے ہیں،",
+   "s": 0.15,
+   "e": 1.636
+  },
+  {
+   "beat": "hook",
+   "ro": "jin ke paise seller do baar deta hai…",
+   "ur": "جن کے پیسے سیلر دو بار دیتا ہے…",
+   "s": 1.759,
+   "e": 3.306
+  },
+  {
+   "beat": "hook",
+   "ro": "aur khareedar ek baar bhi nahin.",
+   "ur": "اور خریدار ایک بار بھی نہیں۔",
+   "s": 4.107,
+   "e": 5.387
+  },
+  {
+   "beat": "setting",
+   "ro": "Yeh Bilal hai.",
+   "ur": "یہ بلال ہے۔",
+   "s": 5.737,
+   "e": 6.352
+  },
+  {
+   "beat": "setting",
+   "ro": "Karachi mein apne kamre se phone cover bechta hai,",
+   "ur": "کراچی میں اپنے کمرے سے فون کور بیچتا ہے،",
+   "s": 7.243,
+   "e": 9.272
+  },
+  {
+   "beat": "setting",
+   "ro": "cash on delivery par, jaise sab.",
+   "ur": "کیش آن ڈیلیوری پر، جیسے سب۔",
+   "s": 9.334,
+   "e": 10.635
+  },
+  {
+   "beat": "pack",
+   "ro": "Order aaya.",
+   "ur": "آرڈر آیا۔",
+   "s": 10.985,
+   "e": 11.528
+  },
+  {
+   "beat": "pack",
+   "ro": "Parcel pack.",
+   "ur": "پارسل پیک۔",
+   "s": 12.389,
+   "e": 12.891
+  },
+  {
+   "beat": "pack",
+   "ro": "Courier ko paise.",
+   "ur": "کورئیر کو پیسے۔",
+   "s": 13.772,
+   "e": 14.459
+  },
+  {
+   "beat": "pack",
+   "ro": "Aur parcel poore shehar ke paar.",
+   "ur": "اور پارسل پورے شہر کے پار۔",
+   "s": 15.268,
+   "e": 16.61
+  },
+  {
+   "beat": "knock",
+   "ro": "Rider darwaza khatkhatata hai.",
+   "ur": "رائیڈر دروازہ کھٹکھٹاتا ہے۔",
+   "s": 16.96,
+   "e": 18.313
+  },
+  {
+   "beat": "knock",
+   "ro": "\"Maine to order hi nahin kiya!\"",
+   "ur": "میں نے تو آرڈر ہی نہیں کیا!",
+   "s": 19.132,
+   "e": 20.372
+  },
+  {
+   "beat": "back",
+   "ro": "Parcel wapas bike par,",
+   "ur": "پارسل واپس بائیک پر،",
+   "s": 20.722,
+   "e": 21.695
+  },
+  {
+   "beat": "back",
+   "ro": "aur Bilal dobara paise deta hai…",
+   "ur": "اور بلال دوبارہ پیسے دیتا ہے…",
+   "s": 21.746,
+   "e": 23.191
+  },
+  {
+   "beat": "back",
+   "ro": "apna hi parcel wapas laane ke liye.",
+   "ur": "اپنا ہی پارسل واپس لانے کے لیے۔",
+   "s": 24.011,
+   "e": 25.527
+  },
+  {
+   "beat": "again",
+   "ro": "Agle din, ghalat address.",
+   "ur": "اگلے دن، غلط ایڈریس۔",
+   "s": 25.877,
+   "e": 26.983
+  },
+  {
+   "beat": "again",
+   "ro": "Phir, phone band.",
+   "ur": "پھر، فون بند۔",
+   "s": 27.793,
+   "e": 28.356
+  },
+  {
+   "beat": "again",
+   "ro": "Phir ek gahak",
+   "ur": "پھر ایک گاہک",
+   "s": 29.166,
+   "e": 29.719
+  },
+  {
+   "beat": "again",
+   "ro": "jis ka bas mood badal gaya.",
+   "ur": "جس کا بس موڈ بدل گیا۔",
+   "s": 29.77,
+   "e": 30.949
+  },
+  {
+   "beat": "snap",
+   "ro": "Mahine ke aakhir tak,",
+   "ur": "مہینے کے آخر تک،",
+   "s": 31.299,
+   "e": 32.17
+  },
+  {
+   "beat": "snap",
+   "ro": "Bilal ki shelf bike hue dabbon se bhari hai.",
+   "ur": "بلال کی شیلف بکے ہوئے ڈبوں سے بھری ہے۔",
+   "s": 32.232,
+   "e": 34.148
+  },
+  {
+   "beat": "snap",
+   "ro": "Do do baar bike hue.",
+   "ur": "دو دو بار بکے ہوئے۔",
+   "s": 34.998,
+   "e": 35.879
+  },
+  {
+   "beat": "deadpan",
+   "ro": "Achhi khabar:",
+   "ur": "اچھی خبر:",
+   "s": 36.229,
+   "e": 36.762
+  },
+  {
+   "beat": "deadpan",
+   "ro": "har parcel khairiyat se wapas aaya.",
+   "ur": "ہر پارسل خیریت سے واپس آیا۔",
+   "s": 36.936,
+   "e": 38.504
+  },
+  {
+   "beat": "deadpan",
+   "ro": "Buri khabar…",
+   "ur": "بری خبر…",
+   "s": 39.408,
+   "e": 39.858
+  },
+  {
+   "beat": "deadpan",
+   "ro": "har parcel wapas aaya.",
+   "ur": "ہر پارسل واپس آیا۔",
+   "s": 40.666,
+   "e": 41.711
+  },
+  {
+   "beat": "yousee",
+   "ro": "Dekho,",
+   "ur": "دیکھو،",
+   "s": 42.061,
+   "e": 42.142
+  },
+  {
+   "beat": "yousee",
+   "ro": "cash on delivery par order karna muft hai…",
+   "ur": "کیش آن ڈیلیوری پر آرڈر کرنا مفت ہے…",
+   "s": 42.358,
+   "e": 44.202
+  },
+  {
+   "beat": "yousee",
+   "ro": "to mana karna bhi muft hai.",
+   "ur": "تو منع کرنا بھی مفت ہے۔",
+   "s": 45.048,
+   "e": 46.103
+  },
+  {
+   "beat": "fifth",
+   "ro": "Andaza hai ke",
+   "ur": "اندازہ ہے کہ",
+   "s": 46.453,
+   "e": 46.996
+  },
+  {
+   "beat": "fifth",
+   "ro": "taqreeban har paanchwan parcel wapas aata hai.",
+   "ur": "تقریباً ہر پانچواں پارسل واپس آتا ہے۔",
+   "s": 47.047,
+   "e": 48.922
+  },
+  {
+   "beat": "advance",
+   "ro": "Lekin pehle sirf do sau rupay advance le lo,",
+   "ur": "لیکن پہلے صرف دو سو روپے ایڈوانس لے لو،",
+   "s": 49.272,
+   "e": 51.25
+  },
+  {
+   "beat": "advance",
+   "ro": "to jo paise bheje…",
+   "ur": "تو جو پیسے بھیجے…",
+   "s": 51.332,
+   "e": 52.1
+  },
+  {
+   "beat": "advance",
+   "ro": "woh asli khareedar hai.",
+   "ur": "وہ اصلی خریدار ہے۔",
+   "s": 52.904,
+   "e": 53.918
+  },
+  {
+   "beat": "dpay",
+   "ro": "Ab Bilal parcel se pehle",
+   "ur": "اب بلال پارسل سے پہلے",
+   "s": 54.268,
+   "e": 55.406
+  },
+  {
+   "beat": "dpay",
+   "ro": "ek DPay link bhejta hai.",
+   "ur": "ایک ڈی پے لنک بھیجتا ہے۔",
+   "s": 55.416,
+   "e": 56.502
+  },
+  {
+   "beat": "dpay",
+   "ro": "Khareedar apni app se",
+   "ur": "خریدار اپنی ایپ سے",
+   "s": 57.322,
+   "e": 58.244
+  },
+  {
+   "beat": "dpay",
+   "ro": "seedha Bilal ko paise bhejta hai,",
+   "ur": "سیدھا بلال کو پیسے بھیجتا ہے،",
+   "s": 58.326,
+   "e": 59.842
+  },
+  {
+   "beat": "dpay",
+   "ro": "aur DPay khud confirm kar deta hai.",
+   "ur": "اور ڈی پے خود کنفرم کر دیتا ہے۔",
+   "s": 59.955,
+   "e": 61.471
+  },
+  {
+   "beat": "callback",
+   "ro": "Courier ab bhi roz aata hai.",
+   "ur": "کورئیر اب بھی روز آتا ہے۔",
+   "s": 61.821,
+   "e": 62.876
+  },
+  {
+   "beat": "callback",
+   "ro": "Bas ab…",
+   "ur": "بس اب…",
+   "s": 63.716,
+   "e": 64.013
+  },
+  {
+   "beat": "callback",
+   "ro": "parcel lene.",
+   "ur": "پارسل لینے۔",
+   "s": 64.884,
+   "e": 65.397
+  }
+ ]
+}

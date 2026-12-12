@@ -1,0 +1,14 @@
+# One sentence per line: beat :: Urdu (chunks split by |) :: Roman Urdu (same chunks)
+hook :: پاکستان میں کچھ پارسل ایسے ہیں، | جن کے پیسے سیلر دو بار دیتا ہے… | اور خریدار ایک بار بھی نہیں۔ :: Pakistan mein kuch parcel aise hain, | jin ke paise seller do baar deta hai… | aur khareedar ek baar bhi nahin.
+setting :: یہ بلال ہے۔ | کراچی میں اپنے کمرے سے فون کور بیچتا ہے، | کیش آن ڈیلیوری پر، جیسے سب۔ :: Yeh Bilal hai. | Karachi mein apne kamre se phone cover bechta hai, | cash on delivery par, jaise sab.
+pack :: آرڈر آیا۔ | پارسل پیک۔ | کورئیر کو پیسے۔ | اور پارسل پورے شہر کے پار۔ :: Order aaya. | Parcel pack. | Courier ko paise. | Aur parcel poore shehar ke paar.
+knock :: رائیڈر دروازہ کھٹکھٹاتا ہے۔ | میں نے تو آرڈر ہی نہیں کیا! :: Rider darwaza khatkhatata hai. | "Maine to order hi nahin kiya!"
+back :: پارسل واپس بائیک پر، | اور بلال دوبارہ پیسے دیتا ہے… | اپنا ہی پارسل واپس لانے کے لیے۔ :: Parcel wapas bike par, | aur Bilal dobara paise deta hai… | apna hi parcel wapas laane ke liye.
+again :: اگلے دن، غلط ایڈریس۔ | پھر، فون بند۔ | پھر ایک گاہک | جس کا بس موڈ بدل گیا۔ :: Agle din, ghalat address. | Phir, phone band. | Phir ek gahak | jis ka bas mood badal gaya.
+snap :: مہینے کے آخر تک، | بلال کی شیلف بکے ہوئے ڈبوں سے بھری ہے۔ | دو دو بار بکے ہوئے۔ :: Mahine ke aakhir tak, | Bilal ki shelf bike hue dabbon se bhari hai. | Do do baar bike hue.
+deadpan :: اچھی خبر: | ہر پارسل خیریت سے واپس آیا۔ | بری خبر… | ہر پارسل واپس آیا۔ :: Achhi khabar: | har parcel khairiyat se wapas aaya. | Buri khabar… | har parcel wapas aaya.
+yousee :: دیکھو، | کیش آن ڈیلیوری پر آرڈر کرنا مفت ہے… | تو منع کرنا بھی مفت ہے۔ :: Dekho, | cash on delivery par order karna muft hai… | to mana karna bhi muft hai.
+fifth :: اندازہ ہے کہ | تقریباً ہر پانچواں پارسل واپس آتا ہے۔ :: Andaza hai ke | taqreeban har paanchwan parcel wapas aata hai.
+advance :: لیکن پہلے صرف دو سو روپے ایڈوانس لے لو، | تو جو پیسے بھیجے… | وہ اصلی خریدار ہے۔ :: Lekin pehle sirf do sau rupay advance le lo, | to jo paise bheje… | woh asli khareedar hai.
+dpay :: اب بلال پارسل سے پہلے | ایک ڈی پے لنک بھیجتا ہے۔ | خریدار اپنی ایپ سے | سیدھا بلال کو پیسے بھیجتا ہے، | اور ڈی پے خود کنفرم کر دیتا ہے۔ :: Ab Bilal parcel se pehle | ek DPay link bhejta hai. | Khareedar apni app se | seedha Bilal ko paise bhejta hai, | aur DPay khud confirm kar deta hai.
+callback :: کورئیر اب بھی روز آتا ہے۔ | بس اب… | پارسل لینے۔ :: Courier ab bhi roz aata hai. | Bas ab… | parcel lene.
