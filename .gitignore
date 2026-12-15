@@ -8,3 +8,4 @@ __pycache__/
 *.wav
 shorts/dpay/parcel/voice_el/*.mp3
 shorts/dpay/screenshot/voice_el/*.mp3
+shorts/dpay/phone/voice_el/*.mp3
