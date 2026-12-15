@@ -7,3 +7,4 @@ __pycache__/
 # big generated audio (rebuild with shorts/dpay/parcel/make_voice.py + audio/sound.py)
 *.wav
 shorts/dpay/parcel/voice_el/*.mp3
+shorts/dpay/screenshot/voice_el/*.mp3
