@@ -1,0 +1,208 @@
+{
+ "subs": [
+  {
+   "beat": "hook",
+   "ro": "Pakistan ka sab se mashhoor price tag\u2026 koi number nahin hai.",
+   "s": 0,
+   "e": 4.15
+  },
+  {
+   "beat": "hook",
+   "ro": "Woh hai: \"DM for price.\"",
+   "s": 4.3,
+   "e": 6.3
+  },
+  {
+   "beat": "setting",
+   "ro": "Yeh Mehak hai.",
+   "s": 6.45,
+   "e": 7.73
+  },
+  {
+   "beat": "setting",
+   "ro": "Islamabad mein apne kitchen se cake banati hai.",
+   "s": 7.88,
+   "e": 10.95
+  },
+  {
+   "beat": "setting",
+   "ro": "Us ka poora business ek Instagram page hai.",
+   "s": 11.1,
+   "e": 14.17
+  },
+  {
+   "beat": "action",
+   "ro": "Woh ek cake ki tasveer lagati hai.",
+   "s": 14.32,
+   "e": 17.04
+  },
+  {
+   "beat": "action",
+   "ro": "Neechay likhti hai: \"DM for price.\"",
+   "s": 17.19,
+   "e": 19.54
+  },
+  {
+   "beat": "action",
+   "ro": "Aur phir\u2026 \"Price?\" \"Price plz.\" \"Kitne ka hai?\"",
+   "s": 19.69,
+   "e": 22.77
+  },
+  {
+   "beat": "action",
+   "ro": "Mehak har aik ko jawab deti hai.",
+   "s": 22.92,
+   "e": 25.63
+  },
+  {
+   "beat": "action",
+   "ro": "Rate batati hai\u2026 aur jawab aata hai: \"Seen.\"",
+   "s": 25.78,
+   "e": 28.85
+  },
+  {
+   "beat": "action",
+   "ro": "Jo bachte hain, woh poochte hain: \"Payment kaise karun?\"",
+   "s": 29.0,
+   "e": 32.44
+  },
+  {
+   "beat": "action",
+   "ro": "Account number, transfer, screenshot\u2026",
+   "s": 32.59,
+   "e": 34.23
+  },
+  {
+   "beat": "action",
+   "ro": "aur aadhe log wahin ghaib.",
+   "s": 34.38,
+   "e": 36.37
+  },
+  {
+   "beat": "snap",
+   "ro": "Raat ke do baje woh hisaab lagati hai.",
+   "s": 36.52,
+   "e": 39.6
+  },
+  {
+   "beat": "snap",
+   "ro": "Do sau baar \"price?\"\u2026",
+   "s": 39.75,
+   "e": 41.39
+  },
+  {
+   "beat": "snap",
+   "ro": "aur baara cake.",
+   "s": 41.54,
+   "e": 42.82
+  },
+  {
+   "beat": "deadpan",
+   "ro": "Achhi khabar:",
+   "s": 42.97,
+   "e": 43.89
+  },
+  {
+   "beat": "deadpan",
+   "ro": "sab ne poocha.",
+   "s": 44.04,
+   "e": 45.33
+  },
+  {
+   "beat": "deadpan",
+   "ro": "Buri khabar\u2026",
+   "s": 45.48,
+   "e": 46.4
+  },
+  {
+   "beat": "deadpan",
+   "ro": "sab ne sirf poocha.",
+   "s": 46.55,
+   "e": 48.19
+  },
+  {
+   "beat": "yousee",
+   "ro": "Dekho,",
+   "s": 48.34,
+   "e": 48.91
+  },
+  {
+   "beat": "yousee",
+   "ro": "khareedar usi lamhay tayyar hota hai jab woh price poochta hai.",
+   "s": 49.06,
+   "e": 53.2
+  },
+  {
+   "beat": "yousee",
+   "ro": "Phir jawab ka intezaar,",
+   "s": 53.35,
+   "e": 54.99
+  },
+  {
+   "beat": "yousee",
+   "ro": "account number,",
+   "s": 55.14,
+   "e": 56.07
+  },
+  {
+   "beat": "yousee",
+   "ro": "transfer,",
+   "s": 56.22,
+   "e": 56.78
+  },
+  {
+   "beat": "yousee",
+   "ro": "screenshot\u2026",
+   "s": 56.93,
+   "e": 57.5
+  },
+  {
+   "beat": "yousee",
+   "ro": "har qadam par us ka angootha aage scroll kar jata hai.",
+   "s": 57.65,
+   "e": 61.8
+  },
+  {
+   "beat": "dpay",
+   "ro": "Ab Mehak har cake ke saath ek DPay link lagati hai.",
+   "s": 61.95,
+   "e": 66.09
+  },
+  {
+   "beat": "dpay",
+   "ro": "Qeemat saamne,",
+   "s": 66.24,
+   "e": 67.17
+  },
+  {
+   "beat": "dpay",
+   "ro": "kisi bhi app se seedha us ke account mein,",
+   "s": 67.32,
+   "e": 70.75
+  },
+  {
+   "beat": "dpay",
+   "ro": "aur DPay second'on mein order confirm karta hai.",
+   "s": 70.9,
+   "e": 73.97
+  },
+  {
+   "beat": "callback",
+   "ro": "Us ke DMs ab bhi bharay hue hain.",
+   "s": 74.12,
+   "e": 77.19
+  },
+  {
+   "beat": "callback",
+   "ro": "Bas ab sab likhte hain: \"Cake zabardast tha!\"",
+   "s": 77.34,
+   "e": 80.42
+  },
+  {
+   "beat": "tag",
+   "ro": "DM nahin\u2026 DPay.",
+   "s": 80.57,
+   "e": 81.85
+  }
+ ]
+}
