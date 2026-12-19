@@ -22,7 +22,8 @@ dur = float(pr["format"]["duration"])
 rep = {"size": f'{vs["width"]}x{vs["height"]}', "fps": vs["r_frame_rate"], "vcodec": vs["codec_name"], "acodec": aus[0]["codec_name"] if aus else None,
        "duration_s": round(dur, 2), "MB": round(int(pr["format"]["size"]) / 1e6, 1)}
 eb = run(["ffmpeg", "-hide_banner", "-nostats", "-i", v, "-filter_complex", "ebur128=peak=true", "-f", "null", "-"]).stderr
-rep["LUFS"] = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", eb)[-1]); rep["true_peak_dB"] = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", eb)[-1])
+num = lambda pat: (lambda m: float(m[-1]) if m else float("-inf"))(re.findall(pat, eb))  # silent audio -> -inf
+rep["LUFS"] = num(r"I:\s+(-?[\d.]+|-inf) LUFS"); rep["true_peak_dB"] = num(r"Peak:\s+(-?[\d.]+|-inf) dBFS")
 sc = run(["ffmpeg", "-hide_banner", "-i", v, "-vf", "scale=270:480,select='gt(scene,0.18)',showinfo", "-an", "-f", "null", "-"]).stderr
 cuts = [0.0] + [float(x) for x in re.findall(r"pts_time:([\d.]+)", sc)] + [dur]
 gaps = [(round(a, 2), round(b - a, 2)) for a, b in zip(cuts, cuts[1:]) if b - a > gap]

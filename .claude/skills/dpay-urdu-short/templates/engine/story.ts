@@ -48,7 +48,7 @@ export type Sticker = { a: number; b: number; kind: "word" | "tag" | "arrow" | "
 export const STICKERS: Sticker[] = [
   { a: 20, b: 85, kind: "word", text: "PRICE??", x: 640, y: 1050, rot: -8, color: "#ffd84a", anim: "slam" },
   { a: 40, b: 88, kind: "meme", text: "Har post ka haal", x: 540, y: 170, anim: "slide" },
-  { a: T.b2 + 30, b: T.tag, kind: "stamp", text: "PAID ✓", x: 300, y: 520, rot: -12, color: "#1fa463", anim: "slam" },
+  { a: T.b2 + 30, b: T.tag, kind: "stamp", text: "PAID ✓", x: 440, y: 520, rot: -12, color: "#1fa463", anim: "slam" },
   { a: T.b2 + 10, b: T.b2 + 60, kind: "arrow", text: "DPay link", x: 760, y: 820, rot: 20, anim: "wiggle" },
 ];
 
