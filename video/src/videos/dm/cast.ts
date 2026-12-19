@@ -280,9 +280,9 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
         M({ expr: f < T.cb2 ? "grin" : "laugh", prop: "phone", swaps: [T.cb2] });
         const LOVE = ["Cake zabardast tha!", "Best cake ever!", "Order again!", "Mazaa aa gaya!"];
         for (let i = 0; i < 8; i++) {
-          const f0 = T.cb1 + 4 + i * 9, s = (i % 2 ? 1 : -1) * (0.45 + 0.1 * (i % 3)), y = 1.75 + 0.18 * (i % 4);
+          const f0 = T.cb1 + 4 + i * 9, s = (i % 2 ? 1 : -1) * (0.32 + 0.08 * (i % 3)), y = 1.78 + 0.16 * (i % 4);
           if (i % 2) pop(out, f, f0, TOTAL_F, "heart", 220, 200, (p) => fxHeart(p.g, i % 4 === 1 ? "#ff4f7b" : "#ff8fb1"), beside(cam, MEHAK_AT, s, y), 0.18, 0.1 * s);
-          else { const b = bub(LOVE[(i / 2) % 4], false, 860); pop(out, f, f0, TOTAL_F, b.key, b.cw, b.ch, b.draw, beside(cam, MEHAK_AT, s * 1.1, y + 0.1), 0.62, -0.05 * s); }
+          else { const b = bub(LOVE[(i / 2) % 4], false, 860); pop(out, f, f0, TOTAL_F, b.key, b.cw, b.ch, b.draw, beside(cam, MEHAK_AT, s * 0.72, y + 0.08), 0.46, -0.05 * s); }
         }
       }
       break;

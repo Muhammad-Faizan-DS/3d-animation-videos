@@ -34,11 +34,11 @@ export const LIGHTS: Record<LightName, LightPreset> = {
   },
   kitchen: {
     az: -35, el: 55,
-    lit: [1.62, 1.36, 1.06], shade: [0.34, 0.27, 0.36], lift: [0.08, 0.05, 0.1], lambert: 0.35, sideK: 0.84, term: 0.18,
-    charTint: [1.0, 0.9, 0.8], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.9, 0.86, 0.96],
-    blob: [0.62, 0.55, 0.6], actorShadow: false,
-    top: "#141a3e", hor: "#2c3570", skyCurve: [0, 0.5, 0.6], fog: "#2a2440", fogNear: 60, fogFar: 500, sunDisc: "#000000",
-    sunCol: "#ffd9a8", sunI: 2.4, sky: "#ffe0c0", ground: "#6a4a5a", hemiI: 0.6,
+    lit: [1.36, 1.32, 1.14], shade: [0.27, 0.32, 0.34], lift: [0.04, 0.06, 0.07], lambert: 0.35, sideK: 0.84, term: 0.18,
+    charTint: [1.0, 0.94, 0.88], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.9, 0.9, 0.95],
+    blob: [0.58, 0.6, 0.62], actorShadow: false,
+    top: "#141a3e", hor: "#2c3570", skyCurve: [0, 0.5, 0.6], fog: "#24283c", fogNear: 60, fogFar: 500, sunDisc: "#000000",
+    sunCol: "#ffe6c4", sunI: 2.2, sky: "#ffe8cc", ground: "#546062", hemiI: 0.6,
     bias: -0.00025, normalBias: 0.015,
   },
   out: {
@@ -52,8 +52,8 @@ export const LIGHTS: Record<LightName, LightPreset> = {
   },
   neon: {
     az: 40, el: 50,
-    lit: [1.32, 1.1, 1.55], shade: [0.3, 0.22, 0.5], lift: [0.09, 0.05, 0.17], lambert: 0.35, sideK: 0.84, term: 0.16,
-    charTint: [1.0, 0.93, 1.06], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.9, 0.85, 1.0],
+    lit: [1.34, 1.24, 1.48], shade: [0.28, 0.24, 0.46], lift: [0.07, 0.06, 0.14], lambert: 0.35, sideK: 0.84, term: 0.16,
+    charTint: [1.0, 0.95, 1.04], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.9, 0.87, 1.0],
     blob: [0.6, 0.5, 0.75], actorShadow: false,
     top: "#1a1248", hor: "#e070c0", skyCurve: [0, 0.5, 0.6], fog: "#5a3a9a", fogNear: 40, fogFar: 260, sunDisc: "#000000",
     sunCol: "#ffe6ff", sunI: 2.4, sky: "#e0c0ff", ground: "#4a3080", hemiI: 0.6,
@@ -91,7 +91,7 @@ export const LOOK: Record<LightName, WorldLook> = {
   kitchen: {
     sky: { c: ["#2c3570", "#232a5a", "#1a2050", "#141a3e", "#0a0f30"], e: [0, 4, 10, 22, 50] },
     water: { near: "#000000", mid: "#000000", far: "#000000", crest: "#000000", trough: "#000000", glint: "#000000", shade: [1, 1, 1] },
-    cloud: { lit: "#ffffff", mid: "#ffffff", shade: "#ffffff" }, bounce: [0.03, 0.015, 0], sat: 1.1,
+    cloud: { lit: "#ffffff", mid: "#ffffff", shade: "#ffffff" }, bounce: [0.01, 0.015, 0.005], sat: 1.1,
   },
   out: {
     sky: { c: ["#3a3f78", "#2a3266", "#1c2356", "#121842", "#080c28"], e: [0, 4, 10, 22, 50] },

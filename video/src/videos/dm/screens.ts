@@ -1,4 +1,4 @@
-// Phone screen inserts for "A Nation That Pays by Phone": UI cards drawn on a 640 x 1240 canvas (story.ts PHONE picks a
+// Phone screen inserts for "DM for Price": UI cards drawn on a 640 x 1240 canvas (story.ts PHONE picks a
 // state per frame). Generic, logo-free stand-ins for social, chat and bank apps; the only real brand is DPay's own.
 type G = CanvasRenderingContext2D;
 const W = 640, H = 1240, X0 = 36, X1 = W - 36, Y0 = 36, Y1 = H - 36;
@@ -291,19 +291,150 @@ const waiting = (g: G, ask: boolean) => {
   g.restore();
 };
 
+const cakeThumb = (g: G, x: number, y: number, w: number, frost = "#f4a6b8", top = "#fff1e0") => {
+  const u = w / 100;
+  g.lineJoin = "round"; g.lineWidth = 3 * u; g.strokeStyle = "#241726";
+  g.fillStyle = frost; rr(g, x + 16 * u, y + 48 * u, x + 84 * u, y + 86 * u, 8 * u); g.fill(); g.stroke();
+  g.fillStyle = top; rr(g, x + 26 * u, y + 26 * u, x + 74 * u, y + 52 * u, 7 * u); g.fill(); g.stroke();
+  g.fillStyle = "#e0283c";
+  for (const bx of [38, 50, 62]) { g.beginPath(); g.arc(x + bx * u, y + 22 * u, 5 * u, 0, 7); g.fill(); g.stroke(); }
+  g.fillStyle = "#d9c2a3"; g.fillRect(x + 12 * u, y + 86 * u, 76 * u, 6 * u);
+};
+const profile = (g: G) => {
+  frame(g); statusBar(g);
+  text(g, "mehaks.bakes", 70, 150, FONT(900, 38));
+  g.fillStyle = "#f4a6b8"; g.beginPath(); g.arc(130, 250, 68, 0, 7); g.fill();
+  g.strokeStyle = "#e1306c"; g.lineWidth = 7; g.beginPath(); g.arc(130, 250, 78, 0, 7); g.stroke();
+  cakeThumb(g, 82, 200, 96, "#e87898", "#fff6eb");
+  [["142", "posts"], ["8.6k", "followers"], ["215", "following"]].forEach(([a, b], i) => {
+    text(g, a, 290 + i * 110, 246, FONT(800, 32), INK, "center"); text(g, b, 290 + i * 110, 278, FONT(500, 20), MUTED, "center");
+  });
+  text(g, "Mehak's Bakes · Islamabad", 64, 372, FONT(700, 24));
+  text(g, "Custom cakes · DM for order", 64, 406, FONT(500, 24), MUTED);
+  const cols = ["#fde7ef", "#fff3e0", "#e6f5f0", "#f3e8ff", "#fbe4dc", "#eaf2fc"];
+  const frosts = ["#f4a6b8", "#e87898", "#9adbc8", "#ffd08a", "#c79ef2", "#f08a6c"];
+  for (let i = 0; i < 12; i++) {
+    const x = X0 + (i % 3) * 190 + 2, y = 440 + Math.floor(i / 3) * 190;
+    g.fillStyle = cols[i % 6]; g.fillRect(x, y, 186, 186);
+    cakeThumb(g, x + 26, y + 26, 134, frosts[(i * 5) % 6]);
+  }
+  g.restore();
+};
+const post = (g: G, n: number) => {
+  frame(g); statusBar(g);
+  g.fillStyle = "#f4a6b8"; g.beginPath(); g.arc(96, 144, 28, 0, 7); g.fill();
+  text(g, "mehaks.bakes", 140, 152, FONT(800, 28));
+  text(g, "Islamabad", 140, 178, FONT(500, 20), MUTED);
+  fillRR(g, 54, 202, W - 54, 700, 22, "#fde7ef");
+  cakeThumb(g, 130, 250, 380, "#f4a6b8", "#fff6eb");
+  // caption
+  text(g, "mehaks.bakes", 64, 756, FONT(800, 26));
+  text(g, "Fresh strawberry cream cake", 268, 756, FONT(500, 26));
+  fillRR(g, 64, 780, 320, 830, 14, "#fff2e0");
+  text(g, "DM for price.", 80, 814, FONT(800, 28), ORANGE);
+  // comments flooding in on post1
+  const cmts = [
+    ["sana_k", "Price?"],
+    ["ali.r99", "Price plz"],
+    ["zara_m", "Kitne ka hai?"],
+    ["hamza_07", "PP?"],
+  ];
+  const k = n === 0 ? 1 : 4;
+  for (let i = 0; i < k; i++) {
+    const y = 860 + i * 74;
+    fillRR(g, 64, y, W - 64, y + 62, 16, "#f5f6f8");
+    g.fillStyle = ["#e1306c", "#5b4fd6", "#1fa463", "#ff7a2f"][i % 4];
+    g.beginPath(); g.arc(100, y + 31, 16, 0, 7); g.fill();
+    text(g, cmts[i][0], 132, y + 38, FONT(700, 22), MUTED);
+    text(g, cmts[i][1], 266, y + 40, FONT(800, 26), INK);
+  }
+  if (n > 0) {
+    fillRR(g, 460, 118, 588, 170, 26, RED);
+    text(g, "99+ DMs", 524, 153, FONT(800, 24), "#fff", "center");
+  }
+  g.restore();
+};
+const how = (g: G) => {
+  frame(g); chatBg(g); header(g, "Buyer", "online", "#0f6b5c");
+  let y = 210;
+  y = bubble(g, y, true, ["Rs 4,500 hai"], 260);
+  y = bubble(g, y, false, ["Payment kaise karun?"], 360);
+  y = bubble(g, y, true, ["Mehak Fatima", "PK42 •••• 9182", "Transfer karke", "screenshot bhejein"], 380);
+  fillRR(g, 190, y + 16, 450, y + 66, 22, "rgba(255,255,255,.92)");
+  text(g, "Last seen 2h ago", 320, y + 48, FONT(600, 22), MUTED, "center");
+  g.restore();
+};
+const linkDm = (g: G) => {
+  frame(g); statusBar(g);
+  g.fillStyle = "#f4a6b8"; g.beginPath(); g.arc(96, 144, 28, 0, 7); g.fill();
+  text(g, "mehaks.bakes", 140, 152, FONT(800, 28));
+  fillRR(g, 54, 196, W - 54, 650, 22, "#fde7ef");
+  cakeThumb(g, 140, 230, 360, "#f4a6b8", "#fff6eb");
+  text(g, "Strawberry Cream Cake · 2 lb", 64, 704, FONT(800, 28));
+  text(g, "Rs 4,500", 64, 762, FONT(900, 44), INK);
+  fillRR(g, 64, 800, W - 64, 1020, 26, "#fff8f2");
+  g.strokeStyle = "#ffd6b8"; g.lineWidth = 4; rr(g, 64, 800, W - 64, 1020, 26); g.stroke();
+  dpayMark(g, 94, 830, 62);
+  text(g, "DPay", 172, 874, FONT(900, 36), ORANGE);
+  text(g, "Direct pay. No delay.", 172, 906, FONT(600, 22), MUTED);
+  fillRR(g, 94, 932, W - 94, 996, 32, ORANGE);
+  text(g, "Order now · Rs 4,500", W / 2, 974, FONT(900, 28), "#fff", "center");
+  g.restore();
+};
+const payDm = (g: G, n: number) => {
+  frame(g, "#fff8f2"); statusBar(g);
+  dpayMark(g, 70, 110, 64); text(g, "DPay", 150, 158, FONT(900, 40), ORANGE);
+  text(g, "Mehak's Bakes", 70, 270, FONT(700, 32)); text(g, "Rs 4,500", 70, 340, FONT(900, 64));
+  if (!n) {
+    text(g, "Apni app chunein", 70, 440, FONT(700, 28), MUTED);
+    const opts: [string, string][] = [["Bank app", "#24476b"], ["Mobile wallet", "#25a35a"], ["Raast", "#3b6fb5"], ["47+ banks aur wallets", "#9aa6ae"]];
+    opts.forEach(([s, c], i) => {
+      const y = 480 + i * 130;
+      fillRR(g, 64, y, W - 64, y + 110, 24, "#ffffff"); g.strokeStyle = i === 0 ? ORANGE : "#e6e8eb"; g.lineWidth = i === 0 ? 5 : 3; rr(g, 64, y, W - 64, y + 110, 24); g.stroke();
+      fillRR(g, 92, y + 25, 152, y + 85, 16, c); text(g, s, 180, y + 66, FONT(700, 30));
+    });
+  } else {
+    check(g, W / 2, 620, 110);
+    text(g, "Paise bhej diye", W / 2, 800, FONT(900, 40), INK, "center");
+    text(g, "Seedha Mehak ke account mein", W / 2, 852, FONT(600, 28), MUTED, "center");
+  }
+  g.restore();
+};
+const confirmDm = (g: G, n: number) => {
+  frame(g, "#fff8f2"); statusBar(g);
+  dpayMark(g, 70, 110, 64); text(g, "DPay · Mehak's Bakes", 150, 158, FONT(900, 34), ORANGE);
+  fillRR(g, 64, 250, W - 64, 860, 34, "#ffffff");
+  if (!n) {
+    g.strokeStyle = "#f0d2b8"; g.lineWidth = 16; g.beginPath(); g.arc(W / 2, 470, 90, 0, 7); g.stroke();
+    g.strokeStyle = ORANGE; g.beginPath(); g.arc(W / 2, 470, 90, -1.6, 0.4); g.stroke();
+    text(g, "Confirming…", W / 2, 650, FONT(800, 38), INK, "center");
+    text(g, "Seconds mein verify…", W / 2, 700, FONT(600, 28), MUTED, "center");
+  } else {
+    check(g, W / 2, 470, 110);
+    text(g, "Order confirmed", W / 2, 650, FONT(900, 42), INK, "center");
+    text(g, "Rs 4,500 · Ali", W / 2, 706, FONT(700, 30), GREEN, "center");
+    text(g, "Strawberry cake · 2 lb", W / 2, 760, FONT(600, 26), MUTED, "center");
+    fillRR(g, 120, 920, W - 120, 1000, 40, "#1b1420"); text(g, "Koi screenshot nahin", W / 2, 972, FONT(800, 30), "#fff", "center");
+  }
+  g.restore();
+};
+
 /** draw screen `state` (see story.ts PHONE) on a 640 x 1240 canvas */
 export const screen = (g: G, state: string) => {
   const m = /^([a-z]+)(\d*)$/.exec(state)!, k = m[1], n = Number(m[2] || 0);
-  if (k === "insta") insta(g, n);
+  if (k === "profile") profile(g);
+  else if (k === "post") post(g, n);
+  else if (k === "how") how(g);
+  else if (k === "link") linkDm(g);
+  else if (k === "pay") payDm(g, n);
+  else if (k === "confirm") confirmDm(g, n);
+  else if (k === "insta") insta(g, n);
   else if (k === "chat") chat(g, n);
   else if (k === "shot") shotView(g);
   else if (k === "gallery") gallery(g, n);
   else if (k === "bank") bank(g, n);
   else if (k === "missing") missing(g);
   else if (k === "credit") credit(g, n);
-  else if (k === "link") link(g, n);
-  else if (k === "pay") pay(g, n);
-  else if (k === "confirm") confirm(g, n);
   else if (k === "happy") happy(g);
   else if (k === "kurta") kurta(g, n);
   else if (k === "waiting") waiting(g, false);

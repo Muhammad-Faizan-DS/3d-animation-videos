@@ -167,7 +167,7 @@ export const GRADE_GOLDEN2: GradeParams = {
   vig: [0.2, 0.4],
 };
 import type { LightName } from "./lights";
-export const GRADE_KITCHEN: GradeParams = { ky: [0, 0.09, 0.26, 0.56, 0.82, 0.94, 1], sat: [1.0, 1.08, 1.08], tintS: [0.025, 0.0], tintM: [0, 0.004], tintH: [-0.01, 0.006], vig: [0.22, 0.42] };
+export const GRADE_KITCHEN: GradeParams = { ky: [0, 0.09, 0.25, 0.54, 0.8, 0.93, 1], sat: [1.0, 1.08, 1.06], tintS: [0.015, -0.004], tintM: [0, 0], tintH: [-0.004, 0], vig: [0.22, 0.42] };
 export const GRADE_OUT: GradeParams = { ky: [0, 0.08, 0.23, 0.52, 0.8, 0.93, 1], sat: [1.0, 1.05, 1.0], tintS: [0.03, 0.0], tintM: [0.01, 0], tintH: [-0.01, 0.01], vig: [0.25, 0.4] };
 export const GRADE_NEON: GradeParams = { ky: [0, 0.1, 0.28, 0.58, 0.83, 0.945, 1], sat: [1.0, 1.1, 1.05], tintS: [0.02, 0.01], tintM: [0, 0], tintH: [0, 0], vig: [0.2, 0.42] };
 export const GRADES: Record<LightName, GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, kitchen: GRADE_KITCHEN, out: GRADE_OUT, neon: GRADE_NEON };

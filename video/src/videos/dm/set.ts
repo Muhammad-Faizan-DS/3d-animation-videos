@@ -137,7 +137,7 @@ const kitchen = (b: Batch, root: THREE.Object3D) => {
   const shelf = col("#b98455");
   for (const y of [1.95, 2.4]) b.add(boxGeo(V(KX + 0.45, y, z1 - 0.28), V(KX + 1.65, y + 0.04, z1)), shelf);
   const JC = ["#e2453c", "#f2b33d", "#2f8f9a", "#7b5ac9", "#e86a7a"];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 7; i++) {
     const y = i < 5 ? 1.99 : 2.44, x = KX + 0.58 + (i < 5 ? i : i - 5) * 0.24;
     b.add(cyl(0.07, 0.07, 0.2, 16), lam("dmJar" + i, () => ({ map: jarLabel(["#f6efe2", "#efe3cc", "#fff7ea"][i % 3]) })), M4(x, y + 0.1, z1 - 0.14));
     b.add(cyl(0.075, 0.075, 0.04, 16), col(JC[i % 5]), M4(x, y + 0.22, z1 - 0.14));
@@ -201,7 +201,7 @@ const kitchen = (b: Batch, root: THREE.Object3D) => {
     const u = i / 40, x = x0 + 0.1 + u * (x1 - x0 - 0.2), y = 2.78 - 0.12 * Math.sin(u * Math.PI * 6) ** 2;
     b.add(new THREE.SphereGeometry(0.025, 8, 6), glow("Fl" + (i % 4), FL[i % 4], 1.6), M4(x, y, z1 - 0.05));
   }
-  b.add(cyl(0.19, 0.19, 0.04, 32).rotateX(Math.PI / 2), lam("dmClock", () => ({ map: clockTex() })), M4(CLOCK_AT[0], CLOCK_AT[1], CLOCK_AT[2] - 0.03, 0, 0, 0));
+  b.add(cyl(0.19, 0.19, 0.04, 32).rotateX(Math.PI / 2).rotateZ(-Math.PI / 2), lam("dmClock", () => ({ map: clockTex() })), M4(CLOCK_AT[0], CLOCK_AT[1], CLOCK_AT[2] - 0.03, 0, 0, 0));
   // ceiling (no shadow, so the key light still reaches the set)
   const ceil = new THREE.Mesh(boxGeo(V(x0 - t, H, z0), V(x1 + t, H + 0.12, z1 + t), 0, true), col("#f7eee0"));
   ceil.castShadow = false; ceil.receiveShadow = true; root.add(ceil);
@@ -261,29 +261,36 @@ const house = (b: Batch, root: THREE.Object3D, r: () => number) => {
     const x = x0 - 1.6 + r() * 5.5, y = 1.7 + r() * 0.7, z = 6.9 + (r() - 0.5) * 0.4, s = 0.18 + r() * 0.18;
     b.add(new THREE.SphereGeometry(s, 9, 7), i % 3 === 0 ? leaf : i % 2 ? pink : pink2, M4(x, y, z));
   }
-  // pines along the verge + lamp posts with warm heads
+  for (let i = 0; i < 36; i++) {
+    const x = HX + 2.0 + r() * 5.5, y = 1.7 + r() * 0.7, z = 6.9 + (r() - 0.5) * 0.4, s = 0.18 + r() * 0.18;
+    b.add(new THREE.SphereGeometry(s, 9, 7), i % 3 === 0 ? leaf : i % 2 ? pink : pink2, M4(x, y, z));
+  }
+  // pines along the verge + lamp posts with warm heads and light pools
   const pine = (x: number, z: number, h: number) => {
     b.add(cyl(0.12, 0.16, h * 0.35, 8), col("#6a4a32"), M4(x, h * 0.17, z));
     for (let k = 0; k < 3; k++) b.add(new THREE.ConeGeometry(h * (0.3 - k * 0.07), h * 0.42, 10), col(["#2f5a3c", "#36674a", "#3d7350"][k]), M4(x, h * (0.4 + k * 0.2), z));
   };
-  for (let x = HX - 70; x < HX + 70; x += 9 + r() * 6) if (Math.abs(x - HX) > 8) pine(x, 5.6 + r() * 1.2, 6 + r() * 3);
+  pine(HX - 9.5, 5.8, 7.2); pine(HX + 9.2, 5.8, 6.8);
+  for (let x = HX - 70; x < HX + 70; x += 9 + r() * 6) if (Math.abs(x - HX) > 10.5) pine(x, 5.6 + r() * 1.2, 6 + r() * 3);
   for (let x = HX - 60; x < HX + 60; x += 7 + r() * 5) pine(x, -14 - r() * 6, 7 + r() * 4);
-  const lampHead = glow("Lamp", "#ffd58a", 2.2);
+  const lampHead = glow("Lamp", "#ffd58a", 2.2), lampPool = glow("LampPool", "#ffd080", 0.38);
   for (const x of [HX - 22, HX - 7.5, HX + 7.5, HX + 22]) {
     b.add(cyl(0.07, 0.1, 5.2, 8), col("#3a3f4a"), M4(x, 2.6, 4.6));
     b.add(boxGeo(V(x - 0.04, 5.1, 3.6), V(x + 0.04, 5.18, 4.6)), col("#3a3f4a"));
     b.add(boxGeo(V(x - 0.18, 4.98, 3.45), V(x + 0.18, 5.08, 3.85)), lampHead);
+    b.add(new THREE.CircleGeometry(2.6, 20).rotateX(-Math.PI / 2), lampPool, M4(x, -0.09, 2.4));
   }
+  b.add(new THREE.CircleGeometry(1.6, 16).rotateX(-Math.PI / 2), lampPool, M4(HX - 0.8, 0.03, 7.5));
   // the Margalla hills: long dark green humps with a sprinkle of lights, a moon
   const hill = col("#24443a"), hill2 = col("#2c5244");
   for (let i = 0; i < 9; i++) {
-    const x = HX - 260 + i * 65 + r() * 20, z = 150 + r() * 60, w = 90 + r() * 70, h = 35 + r() * 35;
+    const x = HX - 260 + i * 65 + r() * 20, z = 140 + r() * 55, w = 90 + r() * 70, h = 40 + r() * 35;
     b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), i % 2 ? hill : hill2, new THREE.Matrix4().compose(V(x, -2, z), new THREE.Quaternion(), V(w, h, 30)));
   }
   const dots = glow("HillDot", "#ffd27a", 2);
-  for (let i = 0; i < 60; i++) { const x = HX - 200 + r() * 400, z = 128 + r() * 10; b.add(new THREE.SphereGeometry(0.35, 6, 4), dots, M4(x, 1 + r() * 6, z)); }
-  const moon = new THREE.Mesh(new THREE.SphereGeometry(16, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.5, 1.2), fog: false }));
-  moon.position.set(HX + 120, 150, 420); moon.layers.set(NOINK); root.add(moon);
+  for (let i = 0; i < 60; i++) { const x = HX - 200 + r() * 400, z = 118 + r() * 10; b.add(new THREE.SphereGeometry(0.35, 6, 4), dots, M4(x, 1 + r() * 6, z)); }
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.5, 1.2), fog: false }));
+  moon.position.set(HX + 14, 80, 280); moon.layers.set(NOINK); root.add(moon);
 };
 
 // ======================= 3. inside the inbox =======================
@@ -373,14 +380,14 @@ const inbox = (b: Batch, root: THREE.Object3D, r: () => number) => {
   for (const sd of [-1, 1]) for (let row = 0; row < 3; row++) {
     let z = -6 + r() * 4 + row * 3;
     while (z < 150) {
-      const x = IX + sd * (5 + row * 7 + r() * 2), n = 2 + Math.floor(r() * (row === 0 ? 3 : 5));
+      const x = IX + sd * (5.2 + row * 7.2 + r() * 2), n = 2 + Math.floor(r() * (row === 0 ? 2 : 4));
       let y = 0.3;
       for (let i = 0; i < n; i++) {
-        const B = BUBS[k++ % BUBS.length], w = 2.6 + r() * 2.6, h = 1.3 + r() * 1.0;
+        const B = BUBS[k++ % BUBS.length], w = 2.6 + r() * 2.4, h = 1.3 + r() * 0.9;
         bubble(b, B, x + (r() - 0.5) * 0.8, y, z, w, h, sd * (0.3 + r() * 0.2));
-        y += h + 0.6 + r() * 0.5;
+        y += h + 0.7 + r() * 0.5;
       }
-      z += 6 + r() * 5;
+      z += 8 + r() * 5;
     }
   }
   // the neon "Seen" sign on two posts

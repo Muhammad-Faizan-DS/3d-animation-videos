@@ -8,10 +8,10 @@ export const D0 = 0;
 
 // ---------------- beats (frames) ----------------
 export const T = {
-  hook1: 0, hook2: 120, set1: 200, set2: 245, set3: 345,
-  act1: 430, act2: 510, act3: 585, act4: 700, act5: 775, act6: 880, act7: 990, act8: 1080,
-  snap1: 1150, snap2: 1240, snap3: 1310, dead1: 1380, dead2: 1450,
-  you1: 1540, you2: 1700, you3: 1840, dp1: 1950, dp2: 2060, dp3: 2180, cb1: 2280, cb2: 2360, tag: 2460,
+  hook1: 0, hook2: 144, set1: 218, set2: 258, set3: 345,
+  act1: 424, act2: 480, act3: 546, act4: 663, act5: 724, act6: 832, act7: 930, act8: 1015,
+  snap1: 1068, snap2: 1142, snap3: 1195, dead1: 1231, dead2: 1292,
+  you1: 1365, you2: 1488, you3: 1611, dp1: 1705, dp2: 1802, dp3: 1899, cb1: 1985, cb2: 2045, tag: 2136,
 };
 export const END_AT = T.tag;
 export const TOTAL = T.tag + 120;
@@ -95,7 +95,7 @@ const CAMS: Record<number, Key[]> = {
     { f: T.hook2, dur: 60, s: hold([IX + 0.2, 4.2, 12.2], [IX, 4.0, 18], T.hook2, 0.002, { fov: 40 }) }, // "DM for price"
   ],
   2: [
-    { f: T.set1, s: hold([HX - 4.5, 1.7, -7], [HX + 1.5, 3.2, 8], T.set1, 0.002, { fov: 46 }) },  // Islamabad, night
+    { f: T.set1, s: hold([HX - 12, 2.2, -16], [HX + 1.5, 4.5, 12], T.set1, 0.002, { fov: 52 }) }, // Islamabad, night
     { f: T.set2, dur: 50, s: hold([HX + 2.0, 1.9, 1.6], KWIN, T.set2, 0.004, { fov: 38 }) },      // ...the lit kitchen window
   ],
   3: [
