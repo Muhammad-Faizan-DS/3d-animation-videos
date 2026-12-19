@@ -4,5 +4,5 @@ export type Speaker = { tag: string; color: string; text?: string; voice: string
 export const SPEAKERS: Record<string, Speaker> = {
   narrator: { tag: "", color: "#1b1420", voice: "ElevenLabs Hassan (Friendly Urdu Male)" },
   hero: { tag: "Mehak", color: "#e84a8a", voice: "ElevenLabs female Urdu voice (user picks)" },
-  dani: { tag: "Dani", color: "#ff6a1a", voice: "ElevenLabs young male Urdu voice (user picks)" },
+  hamza: { tag: "Hamza", color: "#ff6a1a", voice: "ElevenLabs young male Urdu voice (user picks)" },
 };

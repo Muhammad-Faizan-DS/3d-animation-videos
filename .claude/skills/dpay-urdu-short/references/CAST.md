@@ -1,12 +1,12 @@
 # Cast
 
-## The recurring face: **Dani** (`DANI` in toon.ts, speaker id `dani`)
+## The recurring face: **Hamza** (`HAMZA` in toon.ts, speaker id `hamza`)
 A friendly young DPay-side regular who turns up in the `dpay` beat of every video: the friend, cousin, neighbour or
 shopkeeper who says "link bhejo". Orange jacket (#ff6a1a, the brand orange) with an amber collar, short black hair, warm skin.
 - The **only** character who appears in more than one video. Same outfit always, so viewers learn the face.
-- Dani never explains the product like an ad. One or two short lines, in character ("Bas link bhej do, yaar.").
-- Dani's voice is recorded by the user (a different ElevenLabs voice from Hassan, kept the same every video; write its name into speakers.ts `voice` once chosen).
-- The name and look were proposed by Claude; the user can rename or restyle Dani, so ask once and record the answer here.
+- Hamza never explains the product like an ad. One or two short lines, in character ("Bas link bhej do, yaar.").
+- Hamza's voice is recorded by the user (a different ElevenLabs voice from Hassan, kept the same every video; write its name into speakers.ts `voice` once chosen).
+- The user named him Hamza (after the founder, Hamza Akmal). Keep the name and outfit fixed.
 
 ## Everyone else is new every video
 - New hero (the seller), new buyer(s), new extras. Define new `Outfit` constants in the video's `toon.ts` with new colours. Never re-use a hero from an earlier video.

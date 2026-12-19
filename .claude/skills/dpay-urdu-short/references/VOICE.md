@@ -18,7 +18,7 @@ Record one MP3 per voice. Read the lines in order, with a short pause between li
 ## hero.mp3  (Mehak; suggested voice: a warm young female voice)
 1. پرائس؟ ڈی ایم کریں!   *Price? DM karein!*  (tired, sarcastic)
 
-## dani.mp3  (Dani; the same voice as last time)
+## hamza.mp3  (Hamza; the same voice as last time)
 1. ...
 ```
 Add short delivery notes in brackets (excited / deadpan / whisper). Ask the user to name the files as above when they upload.

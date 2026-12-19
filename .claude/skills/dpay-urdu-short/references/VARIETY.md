@@ -1,7 +1,7 @@
 # Variety: every video is a new film
 
 The user's words: *"each and every video needs to be different, like no reused assets in any one."* The characters'
-drawing style (and the recurring face, Dani) stays; **everything else is new**.
+drawing style (and the recurring face, Hamza) stays; **everything else is new**.
 
 ## What must be new every video
 | axis | examples | where |

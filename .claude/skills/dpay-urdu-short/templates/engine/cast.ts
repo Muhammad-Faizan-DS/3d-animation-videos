@@ -1,9 +1,9 @@
 // ENGINE + PER-VIDEO: the cast as lit flat cards in the 3D world. The top half (canvas pool, Actor, Fx, person, pop,
 // beside, bub, lip) is engine and stays as is; stage() at the bottom is written fresh for every video.
 import * as THREE from "three";
-import { Pen, bodyFront, fxBurst, fxShadow, fxContact, DANI, Outfit, Expr, FrontOpts, Prop } from "./toon";
+import { Pen, bodyFront, fxBurst, fxShadow, fxContact, HAMZA, Outfit, Expr, FrontOpts, Prop } from "./toon";
 import { FPS, SHOTS, T, clamp01 } from "./story";
-import { V3, HERO_AT, DANI_AT } from "./places";
+import { V3, HERO_AT, HAMZA_AT } from "./places";
 import { fxBubble, fxCount } from "./screens";
 import SUBS from "./subs.json";
 import { NOINK } from "./ink";
@@ -198,9 +198,9 @@ export const bub = (s: string, me = false, w = 760) => ({ key: `bub|${s}|${me}`,
 
 // ================= PER VIDEO: who is in this film, and stage() =================
 // Replace everything below for each video. This starter shows the patterns: a hero, the recurring DPay-side face
-// (DANI, CAST.md) with a speaking line, an fx bubble, a counter and a burst.
+// (HAMZA, CAST.md) with a speaking line, an fx bubble, a counter and a burst.
 const W_HERO: Who = { i: 1, o: { jacket: "#3f7fb5", dress: "#3f7fb5", pants: "#e9e4d6", boots: "#4a3426", hat: "dupatta", cap: "#f2b33d", skin: "#e3ad88" }, okey: "hero", speaker: "hero" };
-const W_DANI: Who = { i: 2, o: DANI, okey: "dani", speaker: "dani" };
+const W_HAMZA: Who = { i: 2, o: HAMZA, okey: "hamza", speaker: "hamza" };
 
 export const stage = (id: number, f: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
@@ -214,9 +214,9 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       pop(out, f, T.hook + 20, T.b2, "x200", 300, 180, (p) => fxCount(p.g, "x200"), beside(cam, HERO_AT, -0.45, 1.75), 0.45, -0.06);
       break;
     case 2:
-      P(W_HERO, HERO_AT, { expr: "grin", prop: "phone", toward: DANI_AT });
-      P(W_DANI, DANI_AT, { expr: "smile", prop: "thumb", toward: HERO_AT });
-      pop(out, f, T.b2 + 10, T.b2 + 40, "burst", 500, 500, (p) => fxBurst(p, 0.5, "#fff3b0"), beside(cam, DANI_AT, 0.3, 1.5, 0.3), 0.6);
+      P(W_HERO, HERO_AT, { expr: "grin", prop: "phone", toward: HAMZA_AT });
+      P(W_HAMZA, HAMZA_AT, { expr: "smile", prop: "thumb", toward: HERO_AT });
+      pop(out, f, T.b2 + 10, T.b2 + 40, "burst", 500, 500, (p) => fxBurst(p, 0.5, "#fff3b0"), beside(cam, HAMZA_AT, 0.3, 1.5, 0.3), 0.6);
       break;
   }
   return out;

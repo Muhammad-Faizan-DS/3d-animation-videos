@@ -1172,7 +1172,7 @@ export const fxNote200 = (p: Pen) => {
   const g = p.g; g.font = "900 64px Arial, sans-serif"; g.fillStyle = "#3d2a58"; g.textAlign = "center"; g.fillText("200", 150, 112); g.textAlign = "left";
 };
 // ---- the recurring DPay-side face (CAST.md): appears in every video at the product beat ----
-export const DANI: Outfit = { jacket: "#ff6a1a", pants: "#2b2f3d", boots: "#1f1a1a", hat: "short", hair: "#1c1616", skin: "#d6a07a", collar: "#ffb15c" };
+export const HAMZA: Outfit = { jacket: "#ff6a1a", pants: "#2b2f3d", boots: "#1f1a1a", hat: "short", hair: "#1c1616", skin: "#d6a07a", collar: "#ffb15c" };
 // ---- "DM for Price" cast ----
 export const MEHAK: Outfit = { jacket: "#e9a23b", dress: "#e9a23b", pants: "#f6efe2", boots: "#a0523a", hat: "dupatta", cap: "#f28aa5", skin: "#e6b08c" };
 export const ALI: Outfit = { jacket: "#3f9fb5", pants: "#34384a", boots: "#2a2422", hat: "wavy", hair: "#231c1c", skin: "#d29a72" };

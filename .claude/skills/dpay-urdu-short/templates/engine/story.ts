@@ -4,7 +4,7 @@
 import type { LightName } from "./lights";
 import { BEATS, VOICE_END_AT, VOICE_TOTAL } from "./beats";
 import type { LookName } from "./look";
-import { V3, HERO_AT, DANI_AT } from "./places";
+import { V3, HERO_AT, HAMZA_AT } from "./places";
 export type { V3 } from "./places";
 export const FPS = 30;
 
@@ -75,7 +75,7 @@ export const orbit = (c: V3, r: number, h: number, a0: number, w: number, f0: nu
   const a = a0 + w * (f - f0); return { pos: [c[0] + Math.sin(a) * r, h, c[2] - Math.cos(a) * r], look: c, ...rest };
 };
 /** a whip: very fast glide between two framings (use dur 6-8 on the key) */
-const mid: V3 = [(HERO_AT[0] + DANI_AT[0]) / 2, 1.45, (HERO_AT[2] + DANI_AT[2]) / 2];
+const mid: V3 = [(HERO_AT[0] + HAMZA_AT[0]) / 2, 1.45, (HERO_AT[2] + HAMZA_AT[2]) / 2];
 
 const CAMS: Record<number, Key[]> = {
   1: [

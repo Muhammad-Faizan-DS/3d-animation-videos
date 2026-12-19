@@ -20,7 +20,7 @@ project's workflow:
 | `references/SCRIPT_URDU.md` | writing the script |
 | `references/VARIETY.md` + `references/LEDGER.md` | before designing the world (pick unused axes) |
 | `references/ENGAGEMENT.md` | planning shots, stickers, inserts |
-| `references/CAST.md` | characters (Dani recurs; everyone else is new) |
+| `references/CAST.md` | characters (Hamza recurs; everyone else is new) |
 | `references/VOICE.md` | when the MP3s arrive |
 | `references/ENGINE.md` | building the module (files, what to edit, what not to) |
 | `references/QA.md` | before sending anything |

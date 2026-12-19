@@ -3,4 +3,4 @@
 export type V3 = [number, number, number];
 export const SX = 0;                                  // the starter set's origin (replace)
 export const HERO_AT: V3 = [SX - 0.6, 0, 0];
-export const DANI_AT: V3 = [SX + 0.7, 0, 0.2];
+export const HAMZA_AT: V3 = [SX + 0.7, 0, 0.2];

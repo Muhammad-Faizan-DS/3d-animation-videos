@@ -21,7 +21,7 @@
 
 ## Dialogue (it makes the film feel alive)
 - Each speaking character gets an id in `speakers.ts` (tag text, colour, voice). The narrator has no tag.
-- 2–6 dialogue lines in a video, short and in character: a buyer ("Price?"), an auntie ("Beta, cash pe bhejna"), a rider ("Bhai, change nahin hai"), Dani, the DPay-side regular ("Link bhejo, ho jayega").
+- 2–6 dialogue lines in a video, short and in character: a buyer ("Price?"), an auntie ("Beta, cash pe bhejna"), a rider ("Bhai, change nahin hai"), Hamza, the DPay-side regular ("Link bhejo, ho jayega").
 - The other voices are recorded by the user in ElevenLabs as **separate MP3s, one per speaker**, each with all its lines in script order (VOICE.md).
 - Leave a reaction gap after a punchline line: a 5th column `+0.4`.
 

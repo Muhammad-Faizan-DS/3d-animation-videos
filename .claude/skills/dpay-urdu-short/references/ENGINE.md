@@ -10,7 +10,7 @@ NEUTRAL tone map → grade. 1080×1920, 30 fps. The render uses headless Chromiu
 | `set.ts` | `buildSets(root)` builds ALL of this video's sets from kit.ts/paint.ts; returns `{ update(f) }` for moving pieces (swinging signs, fans, traffic, rain) |
 | `story.ts` | `T` (from BEATS + offsets), `FILM` (look, tagline, punch, highlight words, cardBg), `SHOTS` (id, frames, light), `CAMS` (keys per shot: hold / drift / orbit / your own helpers, `cut: true` for hard cuts), `KICKS` (shakes), `DOF`, `PHONE` inserts, `STICKERS`, `FLASH_AT` |
 | `cast.ts` | `stage(id, f, cam)`: people (`person(outfit, at, {expr, prop, speaker, walk…})`) and fx cards (`pop`, `beside`, `bub`) per shot |
-| `toon.ts` | add this video's Outfits (and props/hats if needed). Keep DANI unchanged. |
+| `toon.ts` | add this video's Outfits (and props/hats if needed). Keep HAMZA unchanged. |
 | `speakers.ts` | speaker ids → name tag, tag colour, voice name |
 | `screens.ts` | `SHOP` (shop name, item, amount, buyer, order no.) and `VIDEO_SCREENS` (this story's non-DPay phone screens: chat, Insta, bank app, …) |
 | `lights.ts` / `grade.ts` | add NEW light names for this video's moods (and drop the unused ones) |

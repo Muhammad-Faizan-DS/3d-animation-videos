@@ -6,5 +6,5 @@
 hook | narrator | پاکستان کا سب سے مشہور پرائس ٹیگ… | Pakistan ka sab se mashhoor price tag…
 hook | narrator | کوئی نمبر نہیں ہے۔ | koi number nahin hai.
 setting | hero | پرائس؟ ڈی ایم کریں! | Price? DM karein!
-dpay | dani | لنک بھیجو، ڈی پے ہے نا۔ | Link bhejo, DPay hai na. | +0.4
+dpay | hamza | لنک بھیجو، ڈی پے ہے نا۔ | Link bhejo, DPay hai na. | +0.4
 tag | narrator | ڈی ایم نہیں… ڈی پے۔ | DM nahin… DPay.

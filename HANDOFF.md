@@ -13,7 +13,7 @@ Give this whole file to Claude in the new account. It explains the project, ever
 - **The user records the voices** (narrator: ElevenLabs "Hassan"; one MP3 per character, or one `all.mp3`): `make_voice.py` cuts them, writes subs.json + beats.ts (T comes from the voice automatically): `references/VOICE.md`.
 - **Engagement:** stickers and meme bars (`STICKERS`), speaker name tags and lip-sync, faster cuts, a pacing check in `tools/qa.py`: `references/ENGAGEMENT.md`.
 - **Every video different:** an engine/kit with primitives only, a new `set.ts` every video, art-direction looks (`FILM.look`: ink, paper, halftone, neon, pastel, vhs), six music palettes (`scorelib.py`: desi, lofi, chip, dhol, synth, qawwali), and a ledger of what's used: `references/VARIETY.md`, `references/LEDGER.md`.
-- **Characters:** the recurring DPay-side face **Dani** (orange jacket; the name was proposed by Claude, so confirm it with the user) plus a new cast every video: `references/CAST.md`.
+- **Characters:** the recurring DPay-side face **Hamza** (orange jacket; name chosen by the user, after the founder) plus a new cast every video: `references/CAST.md`.
 - **Scaffold a new video:** `bash .claude/skills/dpay-urdu-short/templates/tools/new_video.sh <id> <CompName>`.
 - **Video 4 (dm)** was started before the skill existed; it lives in `video/src/videos/dm/` with the old layout. Finish it as it is, or port it (copy the engine files over and keep its set/places/cast/story).
 
