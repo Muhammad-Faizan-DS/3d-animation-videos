@@ -1,0 +1,96 @@
+{
+ "duration": 7,
+ "subs": [
+  {
+   "who": "narrator",
+   "beat": "hook",
+   "ro": "Pakistan ka sab se mashhoor price tag?",
+   "s": 0.3,
+   "e": 2.6,
+   "w": [
+    [
+     "Pakistan",
+     0.3
+    ],
+    [
+     "ka",
+     0.8
+    ],
+    [
+     "sab",
+     1.0
+    ],
+    [
+     "se",
+     1.2
+    ],
+    [
+     "mashhoor",
+     1.4
+    ],
+    [
+     "price",
+     2.0
+    ],
+    [
+     "tag?",
+     2.3
+    ]
+   ]
+  },
+  {
+   "who": "hero",
+   "beat": "b2",
+   "ro": "Price batao na!",
+   "s": 3.0,
+   "e": 4.4,
+   "w": [
+    [
+     "Price",
+     3.0
+    ],
+    [
+     "batao",
+     3.5
+    ],
+    [
+     "na!",
+     4.0
+    ]
+   ]
+  },
+  {
+   "who": "dani",
+   "beat": "tag",
+   "ro": "Link bhej do, DPay hai na.",
+   "s": 4.8,
+   "e": 6.6,
+   "w": [
+    [
+     "Link",
+     4.8
+    ],
+    [
+     "bhej",
+     5.2
+    ],
+    [
+     "do,",
+     5.5
+    ],
+    [
+     "DPay",
+     5.8
+    ],
+    [
+     "hai",
+     6.2
+    ],
+    [
+     "na.",
+     6.4
+    ]
+   ]
+  }
+ ]
+}

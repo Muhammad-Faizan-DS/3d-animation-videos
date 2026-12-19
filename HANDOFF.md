@@ -6,6 +6,17 @@ Give this whole file to Claude in the new account. It explains the project, ever
 
 ---
 
+## 0. NEW: the project skill `dpay-urdu-short` (use it for every video from now on)
+
+`.claude/skills/dpay-urdu-short/` is a fork of cartoon-3d-short made for this workflow. Start with its `SKILL.md`.
+- **Urdu-first scripts** with character dialogue: `references/SCRIPT_URDU.md`, `templates/voice/script_template.txt` (`beat | who | Urdu | Roman [| +pause]`).
+- **The user records the voices** (narrator: ElevenLabs "Hassan"; one MP3 per character, or one `all.mp3`): `make_voice.py` cuts them, writes subs.json + beats.ts (T comes from the voice automatically): `references/VOICE.md`.
+- **Engagement:** stickers and meme bars (`STICKERS`), speaker name tags and lip-sync, faster cuts, a pacing check in `tools/qa.py`: `references/ENGAGEMENT.md`.
+- **Every video different:** an engine/kit with primitives only, a new `set.ts` every video, art-direction looks (`FILM.look`: ink, paper, halftone, neon, pastel, vhs), six music palettes (`scorelib.py`: desi, lofi, chip, dhol, synth, qawwali), and a ledger of what's used: `references/VARIETY.md`, `references/LEDGER.md`.
+- **Characters:** the recurring DPay-side face **Dani** (orange jacket; the name was proposed by Claude, so confirm it with the user) plus a new cast every video: `references/CAST.md`.
+- **Scaffold a new video:** `bash .claude/skills/dpay-urdu-short/templates/tools/new_video.sh <id> <CompName>`.
+- **Video 4 (dm)** was started before the skill existed; it lives in `video/src/videos/dm/` with the old layout. Finish it as it is, or port it (copy the engine files over and keep its set/places/cast/story).
+
 ## 1. Who and what
 
 - **Client product:** **DPay** (dpay.com.pk), a bank-transfer payment gateway for Pakistan, made by DOWNLABS in Lahore. The founder is Hamza Akmal. Tagline: **"Direct pay. No delay."** All product facts are in `shorts/dpay/RESEARCH.md`; voiceovers may only use those facts.

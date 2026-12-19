@@ -1,0 +1,10 @@
+# DPay Urdu short: script. One subtitle chunk per line:  beat | who | Urdu | Roman Urdu [| +pause_s]
+#  - who: narrator, or a speaker id from speakers.ts (each speaker is recorded as its own MP3: voice/<who>.mp3)
+#  - keep chunks 2-9 words: one chunk = one subtitle card on screen
+#  - optional 5th column "+0.6": extra silence BEFORE this line (comic beat, reaction pause)
+#  - the hook is the first 1-2 lines and must land inside 2 seconds (SCRIPT_URDU.md)
+hook | narrator | پاکستان کا سب سے مشہور پرائس ٹیگ… | Pakistan ka sab se mashhoor price tag…
+hook | narrator | کوئی نمبر نہیں ہے۔ | koi number nahin hai.
+setting | hero | پرائس؟ ڈی ایم کریں! | Price? DM karein!
+dpay | dani | لنک بھیجو، ڈی پے ہے نا۔ | Link bhejo, DPay hai na. | +0.4
+tag | narrator | ڈی ایم نہیں… ڈی پے۔ | DM nahin… DPay.
