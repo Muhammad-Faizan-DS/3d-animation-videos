@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, "../../../../.claude/skills/dpay-urdu-shor
 from dsp import SR, ns, rng, read_wav, write_wav, integrated, true_peak  # noqa: E402
 import sfxlib as X  # noqa: E402
 from scorelib import score  # noqa: E402
+from themes import theme
 
 FPS = 30
 F = lambda f: f / FPS  # noqa: E731
@@ -22,7 +23,8 @@ END_AT = TOTAL - 120                                   # end card frame (story.t
 N = ns(TOTAL / FPS)
 
 # ---------------------------------------------------------------- music (edit)
-PALETTE, KEY, BPM, SEED = "lofi", 60, None, 21          # desi | lofi | chip | dhol | synth | qawwali
+CHOICE = 0  # audition 0, 1, 2 with themes.py before choosing
+PALETTE, KEY, BPM, SEED, MELODY = theme("VIDEO_ID", CHOICE)
 SECTIONS = [                                            # (frame0, frame1, mode)
     (0, 90, "hook"),
     (90, END_AT - 300, "groove"),
@@ -62,7 +64,7 @@ def main():
     v, sr = read_wav(vpath)
     assert sr == SR, sr
     vv = v[0] if v.shape[0] == 1 else v.mean(0)
-    music = score(PALETTE, N, [(F(a), F(b), m) for a, b, m in SECTIONS], SEED, KEY, BPM)
+    music = score(PALETTE, N, [(F(a), F(b), m) for a, b, m in SECTIONS], SEED, KEY, BPM, MELODY)
     amb = X.beds(N, [(F(a), F(b), k) for a, b, k in BEDS], KINDS)
     mix, stems = X.master(vv, music, sfx(), amb)
     print(f"mix {integrated(mix):.2f} LUFS, true peak {true_peak(mix):.2f} dBTP, {mix.shape[1] / SR:.2f} s")

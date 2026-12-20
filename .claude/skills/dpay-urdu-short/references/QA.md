@@ -27,3 +27,8 @@ Any shimmer → coplanar faces or shadow radius, fix it before sending.
 
 ## Sending
 SendUserFile the MP4 with status proactive and a one-line caption (title, length). Google Drive uploads fail over ~7 MB through the connector; offer a smaller copy or let the user upload it.
+
+## Future DPay episodes
+- Check the audience, hook, payoff, caption action and KPI against the agreed calendar row.
+- Check actual highlights in FILM.highlight, sticker overrides, UI and end card on light and dark phone frames. Keep DPay oranges and readable type per BRAND.
+- Compare the hook and groove against prior films, first solo and then under dialogue on phone speakers. Replace a recognisable repeat and log the chosen theme per VARIETY.

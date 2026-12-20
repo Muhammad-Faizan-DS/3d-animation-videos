@@ -110,7 +110,7 @@ const Subtitle: React.FC<{ f: number }> = ({ f }) => {
       ) : null}
       <div style={{ transform: `scale(${pop})`, textAlign: "center", fontFamily: "Inter, 'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 64, lineHeight: 1.18,
         color: sp && sp.tag ? sp.text ?? "#ffffff" : "#ffffff", WebkitTextStroke: `11px ${LOOK.subStroke}`, paintOrder: "stroke fill", letterSpacing: 0.5, textShadow: "0 6px 0 rgba(27,20,32,.55)" }}>
-        {parts.map((p, i) => (i % 2 ? <span key={i} style={{ color: "#ffb21e" }}>{p}</span> : <span key={i}>{p}</span>))}
+        {parts.map((p, i) => (i % 2 ? <span key={i} style={{ color: "#ffa000" }}>{p}</span> : <span key={i}>{p}</span>))}
       </div>
     </div>
   );
@@ -128,8 +128,8 @@ const StickerView: React.FC<{ s: Sticker; f: number }> = ({ s, f }) => {
   const rot = (s.rot ?? 0) + wig, size = s.size ?? 1;
   const base: React.CSSProperties = { position: "absolute", left: s.x, top: s.y, transform: `translate(-50%,-50%) translateX(${dx}px) rotate(${rot}deg) scale(${enter * size})`,
     opacity: fade, fontFamily: "Inter, 'Arial Black', Arial, sans-serif", fontWeight: 900, whiteSpace: "nowrap" };
-  if (s.kind === "word") return <div style={{ ...base, fontSize: 130, color: s.color ?? "#ffd84a", WebkitTextStroke: `18px ${ink}`, paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(27,20,32,.5)" }}>{s.text}</div>;
-  if (s.kind === "tag") return <div style={{ ...base, fontSize: 48, color: "#fff", background: s.bg ?? "#ff5a00", padding: "14px 34px", borderRadius: 40, border: `7px solid ${ink}` }}>{s.text}</div>;
+  if (s.kind === "word") return <div style={{ ...base, fontSize: 130, color: s.color ?? "#ffa000", WebkitTextStroke: `18px ${ink}`, paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(27,20,32,.5)" }}>{s.text}</div>;
+  if (s.kind === "tag") return <div style={{ ...base, fontSize: 48, color: ink, background: s.bg ?? "#ff5a00", padding: "14px 34px", borderRadius: 40, border: `7px solid ${ink}` }}>{s.text}</div>;
   if (s.kind === "stamp") return <div style={{ ...base, fontSize: 76, color: s.color ?? "#e0393e", border: `10px solid ${s.color ?? "#e0393e"}`, padding: "6px 30px", borderRadius: 18, background: "rgba(255,255,255,.85)", letterSpacing: 4 }}>{s.text}</div>;
   if (s.kind === "meme") return (
     <div style={{ ...base, left: 540, width: 1000, textAlign: "center", fontSize: 60, color: "#fff", background: ink, padding: "18px 20px", borderRadius: 26, whiteSpace: "normal" }}>{s.text}</div>
@@ -139,8 +139,8 @@ const StickerView: React.FC<{ s: Sticker; f: number }> = ({ s, f }) => {
     <div style={{ ...base }}>
       <svg width="260" height="160" viewBox="0 0 260 160" style={{ display: "block" }}>
         <path d="M20 130 Q 120 20 220 60" fill="none" stroke={ink} strokeWidth="34" strokeLinecap="round" />
-        <path d="M20 130 Q 120 20 220 60" fill="none" stroke={s.color ?? "#ffd84a"} strokeWidth="18" strokeLinecap="round" />
-        <path d="M200 20 L 250 70 L 185 95 Z" fill={s.color ?? "#ffd84a"} stroke={ink} strokeWidth="9" strokeLinejoin="round" />
+        <path d="M20 130 Q 120 20 220 60" fill="none" stroke={s.color ?? "#ffa000"} strokeWidth="18" strokeLinecap="round" />
+        <path d="M200 20 L 250 70 L 185 95 Z" fill={s.color ?? "#ffa000"} stroke={ink} strokeWidth="9" strokeLinejoin="round" />
       </svg>
       {s.text ? <div style={{ position: "absolute", left: -40, top: 140, fontSize: 46, color: "#fff", WebkitTextStroke: `10px ${ink}`, paintOrder: "stroke fill" }}>{s.text}</div> : null}
     </div>
@@ -219,7 +219,7 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ marginTop: 50, fontSize: 66, fontWeight: 900, color: "#1b1420", opacity: tag, transform: `translateY(${(1 - tag) * 24}px)` }}>Direct pay. No delay.</div>
       {FILM.tagline && FILM.tagline !== "Direct pay. No delay." ? <div style={{ marginTop: 22, fontSize: 44, fontWeight: 800, color: "#ff5a00", opacity: tag }}>{FILM.tagline}</div> : null}
       {FILM.punch ? <div style={{ marginTop: 18, fontSize: 40, fontWeight: 700, color: "#56606a", opacity: tag }}>{FILM.punch}</div> : null}
-      <div style={{ marginTop: 70, padding: "18px 44px", borderRadius: 60, background: "linear-gradient(90deg,#ffa000,#ff4d00)", color: "#fff", fontSize: 46, fontWeight: 900, opacity: url,
+      <div style={{ marginTop: 70, padding: "18px 44px", borderRadius: 60, background: "linear-gradient(90deg,#ffa000,#ff4d00)", color: "#1b1420", fontSize: 46, fontWeight: 900, opacity: url,
         transform: `translateY(${(1 - url) * 24}px)` }}>dpay.com.pk</div>
     </AbsoluteFill>
   );

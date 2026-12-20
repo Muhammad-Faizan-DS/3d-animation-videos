@@ -295,11 +295,6 @@ Written and sent to the user. It's in `shorts/dpay/dm/script.txt`, and in readab
 - They sometimes ask "how long will it take": a full render is about 2 hours.
 - They are happy to answer short multiple-choice questions when a real decision is needed.
 
-## 11. Next steps (in order)
+## 11. Next steps
 
-1. **Video 4:** ask the user for the ElevenLabs "Hassan" recording of `shorts/dpay/dm/SCRIPT_TO_RECORD.md`, if not uploaded yet.
-   - Meanwhile: build the dm phone screens, fix the pink kitchen and the flat exterior, check stills of shots 4–11.
-   - Decide whether to port it onto the skill (section 6).
-2. When the voice arrives, finish video 4 (voice → T → sound with a non-desi palette → stills → render → QA → send). Then commit and push, and complete its LEDGER row.
-3. **Videos 5+:** use the dpay-urdu-short skill end to end. Pick a new trend from the backlog or the trend list, and fill a LEDGER row that differs on every axis. Include 2–6 dialogue lines and Hamza in the DPay beat (ask the user which ElevenLabs voice Hamza uses, the first time).
-4. Offer the Google Drive options again (section 5).
+Videos 4 and 5 are complete. Earlier production statuses are historical. For video 6 onward start with the [campaign brief and calendar](.claude/skills/dpay-urdu-short/references/CAMPAIGN.md) and the current DPay skill. Keep orange subtitle highlights and accents across changing worlds. Audition three new themes per film and log the winner.

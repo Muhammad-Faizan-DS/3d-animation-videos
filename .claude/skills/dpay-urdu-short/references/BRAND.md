@@ -15,7 +15,7 @@ Use only these facts in voice-overs. Each comes from DPay's own site.
 
 ## On-screen brand rules
 - Logo files: `shorts/dpay/brand/dpay-lockup-en.png` (lockup) and `dpay-mark.png` (the D mark). new_video.sh copies both to `video/public/<id>/`.
-- Brand orange: gradient #FFA000 → #FF4D00. Subtitle highlight orange: #ffa000 family. Phone UI accent: #ff5a00.
+- Brand orange: gradient #FFA000 → #FF4D00. Use #FFA000 for active subtitle words, arrows and emphasis. Keep supporting words white with a dark outline. Use #FF5A00 for UI, tags and accents, and the gradient for branded buttons. Prefer dark text on bright orange. Keep these across episodes, even before the reveal. Vary sets and lighting freely. Preserve semantic states, accurate UI and readable contrast when an exception is necessary.
 - The product name is said **once**, in the last ~10 s. No logo, no DPay screen before the turn (series rule).
 - No prices or plans in the film, no "sign up now". The end card is the only call to action: lockup, "Direct pay. No delay.", the video's own punchline, "dpay.com.pk".
 - Never claim anything not in the list above (no "free", no "instant settlement", no "zero fees", no bank partnerships beyond those named).
